@@ -35,6 +35,15 @@ const mixTable = aCounts.map((a) => ({
   values: bCounts.map((b) => fmt(gpa(a, 'B', b))),
 }));
 
+// Starting mix: four A's and one B, so the first paint matches the 3.80 in the copy.
+const mixGrades = Object.keys(POINTS).map((grade) => ({
+  grade,
+  points: POINTS[grade].toFixed(1),
+  start: grade === 'A' ? 4 : grade === 'B' ? 1 : 0,
+}));
+const startTotal = mixGrades.reduce((n, g) => n + g.start, 0);
+const startPoints = mixGrades.reduce((n, g) => n + g.start * POINTS[g.grade], 0);
+
 const v = {
   b3: fmt(gpa(2, 'B')), b4: fmt(gpa(3, 'B')), b5: fmt(gpa(4, 'B')),
   b6: fmt(gpa(5, 'B')), b10: fmt(gpa(9, 'B')),
@@ -93,8 +102,8 @@ const faqSchema = {
 ---
 
 <Layout
-  title={`What GPA Is All A's and One B? ${v.b5} for 5 Classes`}
-  description={`All A's and one B is a ${v.b5} GPA with five equal-credit classes. See the GPA for 3 to 10 classes, plus A's with a C, D or F, all A minuses and A/B mixes.`}
+  title="All A's and One B GPA Calculator + Chart (3 to 10 Classes)"
+  description="Enter how many A's, B's and C's you have to get your exact GPA. Includes a chart for 3 to 10 classes, A's with a C, D or F, all A minuses and A/B mixes."
   canonical="/what-gpa-is-all-as-and-one-b"
   schema={[faqSchema]}
 >
@@ -104,6 +113,30 @@ const faqSchema = {
       <nav class="breadcrumb mb-4"><a href="/">Home</a><span class="sep">/</span><a href="/gpa-scale/">GPA Scale</a><span class="sep">/</span><span>All A's and One B</span></nav>
       <h1 class="mb-3">What GPA Is All A's and One B?</h1>
       <p class="text-lg mb-4" style="color:var(--color-body);max-width:640px">On the standard 4.0 scale, all A's and one B is a <strong>{v.b5} GPA</strong> if you took five classes with equal credit. It is {v.b4} with four classes, {v.b6} with six and {v.b10} with ten.</p>
+    </div>
+  </section>
+
+  <section class="max-w-3xl mx-auto px-4 pt-8" aria-labelledby="mix-calc-title">
+    <div class="mix-calc" data-mix-calc data-points={JSON.stringify(POINTS)}>
+      <h2 id="mix-calc-title" class="mix-title">Grade mix GPA calculator</h2>
+      <p class="mix-sub">How many classes did you get of each grade? Every class counts the same. For different credit hours, use the <a href="/">full GPA calculator</a>.</p>
+      <div class="mix-grid">
+        {mixGrades.map(({ grade, points, start }) => (
+          <div class="mix-tile">
+            <label for={`mix-${grade}`}><strong>{grade}</strong> <span>{points}</span></label>
+            <div class="mix-step">
+              <button type="button" class="mix-btn" data-step="-1" aria-label={`One fewer ${grade}`}>−</button>
+              <input id={`mix-${grade}`} class="input" type="text" inputmode="numeric" pattern="[0-9]*" value={start} data-grade={grade} autocomplete="off" />
+              <button type="button" class="mix-btn" data-step="1" aria-label={`One more ${grade}`}>+</button>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div class="mix-result" role="status" aria-live="polite">
+        <div class="mix-gpa"><span data-mix-gpa>{fmt(startPoints / startTotal)}</span> <small>GPA</small></div>
+        <p class="mix-detail" data-mix-detail>{startTotal} classes · {startPoints.toFixed(1)} grade points ÷ {startTotal}</p>
+        <button type="button" class="btn btn-secondary btn-sm" data-mix-reset>Reset to 4 A's and 1 B</button>
+      </div>
     </div>
   </section>
 
@@ -130,7 +163,7 @@ const faqSchema = {
       </tbody>
     </table>
 
-    <h2>All A's and one C, D or F</h2>
+    <h2 id="one-c-d-f">All A's and one C, D or F</h2>
     <p>All A's and one C is a <strong>{v.c5}</strong> GPA with five equal-credit classes, <strong>{v.c6}</strong> with six and <strong>{v.c8}</strong> with eight. For any lower grade, take the grade's distance from 4.0 and divide it by your number of classes. A C is 2.0 points below an A, so one C costs 2 ÷ 5 = 0.40 in a five-class semester. An F costs 4 ÷ 5 = 0.80.</p>
     <table>
       <thead>
@@ -149,11 +182,11 @@ const faqSchema = {
       </tbody>
     </table>
 
-    <h2>What GPA is all A minuses?</h2>
+    <h2 id="all-a-minuses">What GPA is all A minuses?</h2>
     <p>If every grade is an A-, your GPA is <strong>{v.allAminus}</strong>, no matter how many classes you have. An A- is worth {v.allAminus} points on the standard scale, and averaging identical numbers gives the same number back.</p>
     <p>Mix in A's and the number moves up. Four A's and one A- is {v.aMinusOne5}. Some schools score an A- at 3.67 instead of 3.7, so an all-A- transcript would show 3.67 there. Your school's published grading scale decides.</p>
 
-    <h2>A's and B's: how many of each?</h2>
+    <h2 id="a-and-b-mixes">A's and B's: how many of each?</h2>
     <p>Searches like "A A A A B B GPA" are asking for a mix. Find your number of A's down the side and your number of B's across the top. So four A's and two B's is <strong>{v.a4b2}</strong>.</p>
     <table>
       <thead>
@@ -237,4 +270,64 @@ document.querySelectorAll('.faq-question').forEach(btn => {
     if (!open) item.classList.add('open');
   });
 });
+
+// Grade mix calculator: sums points per grade, divides by class count. Display only.
+document.querySelectorAll<HTMLElement>('[data-mix-calc]').forEach((root) => {
+  const points: Record<string, number> = JSON.parse(root.dataset.points || '{}');
+  const inputs = [...root.querySelectorAll<HTMLInputElement>('input[data-grade]')];
+  const gpaEl = root.querySelector<HTMLElement>('[data-mix-gpa]')!;
+  const detail = root.querySelector<HTMLElement>('[data-mix-detail]')!;
+  const MAX = 30;
+  const count = (input: HTMLInputElement) => Math.min(MAX, parseInt(input.value.replace(/\D/g, ''), 10) || 0);
+
+  const render = () => {
+    let classes = 0, total = 0;
+    inputs.forEach((input) => { const n = count(input); classes += n; total += n * points[input.dataset.grade!]; });
+    if (!classes) {
+      gpaEl.textContent = '–.––';
+      gpaEl.style.color = 'var(--color-hairline-strong)';
+      detail.textContent = 'Add at least one class to see your GPA.';
+      return;
+    }
+    gpaEl.style.color = '';
+    gpaEl.textContent = (Math.round((total / classes) * 100 + 1e-9) / 100).toFixed(2);
+    detail.textContent = `${classes} ${classes === 1 ? 'class' : 'classes'} · ${total.toFixed(1)} grade points ÷ ${classes}`;
+  };
+
+  inputs.forEach((input) => {
+    input.addEventListener('input', render);
+    input.addEventListener('blur', () => { input.value = String(count(input)); render(); });
+  });
+  root.querySelectorAll<HTMLButtonElement>('.mix-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const input = btn.closest('.mix-tile')!.querySelector<HTMLInputElement>('input')!;
+      input.value = String(Math.max(0, Math.min(MAX, count(input) + Number(btn.dataset.step))));
+      render();
+    });
+  });
+  root.querySelector('[data-mix-reset]')!.addEventListener('click', () => {
+    inputs.forEach((input) => { input.value = input.dataset.grade === 'A' ? '4' : input.dataset.grade === 'B' ? '1' : '0'; });
+    render();
+  });
+});
 </script>
+
+<style>
+  h2[id] { scroll-margin-top: 5rem; }
+  .mix-calc { padding: 1.25rem; border: 1px solid var(--color-hairline); border-radius: var(--radius-lg, 12px); background: var(--color-canvas); box-shadow: var(--shadow-sm); }
+  .mix-title { margin: 0 0 0.25rem; font-size: 1.25rem; font-weight: 700; color: var(--color-ink); }
+  .mix-sub { margin: 0 0 1rem; font-size: 0.9375rem; color: var(--color-body); }
+  .mix-sub a { color: var(--color-brand); }
+  .mix-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+  .mix-tile label { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 0.25rem; font-size: 0.9375rem; color: var(--color-ink); }
+  .mix-tile label span { font-size: 0.8125rem; color: var(--color-mute); font-variant-numeric: tabular-nums; }
+  .mix-step { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 4px; align-items: center; }
+  .mix-step .input { width: 100%; min-width: 0; height: 44px; padding-inline: 4px; text-align: center; font-variant-numeric: tabular-nums; }
+  .mix-btn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; background: var(--color-canvas); color: var(--color-ink); border: 1px solid var(--color-hairline-strong); border-radius: 8px; font-size: 1.125rem; cursor: pointer; }
+  .mix-btn:hover { background: var(--color-canvas-soft-2); }
+  .mix-result { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--color-hairline); }
+  .mix-gpa { font-size: 2.5rem; line-height: 1; font-weight: 700; color: var(--color-ink); font-variant-numeric: tabular-nums; }
+  .mix-gpa small { font-size: 0.875rem; font-weight: 600; color: var(--color-mute); }
+  .mix-detail { flex: 1 1 12rem; margin: 0; font-size: 0.9375rem; color: var(--color-body); }
+  @media (min-width: 640px) { .mix-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .mix-calc { padding: 1.5rem; } }
+</style>
