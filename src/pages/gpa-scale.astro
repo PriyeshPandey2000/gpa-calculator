@@ -8,7 +8,7 @@ const schema = {
   '@context': 'https://schema.org', '@type': 'Article', headline: title, description,
   mainEntityOfPage: 'https://gpacalculatorfree.com/gpa-scale/',
   author: { '@type': 'Organization', name: 'GPA Calculator Free', url: 'https://gpacalculatorfree.com/about/' },
-  dateModified: '2026-11-23',
+  dateModified: '2026-12-02',
 };
 const faqs = [
   { q: 'What is a 3.0 GPA in letter grades?', a: 'On the scale shown here, a B earns 3.0 grade points. A 3.0 overall GPA can also come from a mix of higher and lower grades; it does not mean every course was a B.' },
@@ -22,7 +22,7 @@ const faqs = [
       <nav class="breadcrumb mb-4" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">GPA Scale</span></nav>
       <h1 class="mb-3">GPA Scale Chart</h1>
       <p class="text-lg mb-4">On a 4.0 GPA scale, <strong>A = 4.0, B = 3.0, C = 2.0, D = 1.0 and F = 0.0</strong>. Plus/minus grades fill the gaps. Your school's rules determine the exact points and percentage cutoffs.</p>
-      <p class="text-sm">By <a href="/about/">GPA Calculator Free</a> · Updated <time datetime="2026-11-23">November 23, 2026</time></p>
+      <p class="text-sm">By <a href="/about/">GPA Calculator Free</a> · Updated <time datetime="2026-12-02">December 2, 2026</time></p>
       <nav class="flex flex-wrap gap-2 mt-4" aria-label="On this page">
         {[["4.0 chart", "#standard-scale"], ["A-minus GPA", "#a-minus"], ["College scales", "#college-scale"], ["Weighted GPA", "#weighted-scale"], ["Sources", "#sources"]].map(([label, href]) => <a class="btn btn-secondary btn-sm" href={href}>{label}</a>)}
       </nav>
@@ -37,6 +37,16 @@ const faqs = [
       <GradeReferenceTable />
       <p>Have a number such as 75, 86 or 103? Read <a href="/percentage-to-gpa/">how to convert a percentage to GPA</a> before treating a percentage average as a GPA.</p>
       <p><a class="btn btn-primary" href="/college-gpa-calculator/">Calculate GPA with grades and credits</a></p>
+    </section>
+
+    <section aria-labelledby="lookups">
+      <h2 id="lookups">Look up a specific GPA</h2>
+      <ul>
+        <li><strong>A's with a lower grade:</strong> <a href="/what-gpa-is-all-as-and-one-b/">all A's and one B is 3.80 with five classes</a>. Use the <a href="/what-gpa-is-all-as-and-one-b/#mix-calc-title">grade-mix calculator</a> for any combination, or jump to <a href="/what-gpa-is-all-as-and-one-b/#one-c-d-f">all A's and one C, D or F</a> and <a href="/what-gpa-is-all-as-and-one-b/#all-a-minuses">all A minuses</a>.</li>
+        <li><strong>A's and B's mixes:</strong> <a href="/what-gpa-is-all-as-and-one-b/#a-and-b-mixes">A A A A B B and other A/B combinations</a>.</li>
+        <li><strong>A percentage:</strong> <a href="/percentage-to-gpa/#examples">what GPA is a 94, 90, 86, 85, 83, 80 or 75</a>, or <a href="/percentage-to-gpa/#above-100">what a 103 average means</a>.</li>
+        <li><strong>A weighted number:</strong> <a href="/weighted-to-unweighted-gpa/">converting a 4.7 weighted GPA</a>.</li>
+      </ul>
     </section>
 
     <section aria-labelledby="a-minus">
