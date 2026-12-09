@@ -119,6 +119,7 @@ const faqSchema = {
           </div>
 
           <div id="proximity-msg" class="text-xs text-center" style="color:var(--color-brand);min-height:16px"></div>
+          <p id="cap-note" class="text-xs text-center mt-2" style="color:var(--color-body)" hidden>Honors, AP and IB bonuses are capped on the 4.0 scale, so weighted matches unweighted. <button type="button" id="cap-switch" style="color:var(--color-brand);font-weight:600;text-decoration:underline;background:none;border:0;padding:0.8125rem 0.5rem;cursor:pointer;font:inherit;font-weight:600">Use the 5.0 scale</button></p>
 
           <div class="grid grid-cols-2 gap-3 mt-4 pt-4" style="border-top:1px solid var(--color-brand-soft)">
             <div class="text-center">
@@ -286,7 +287,7 @@ import { readCourseDraft, restoreCourseDraft, decorateCourseRow, resetSettings }
 
   function calc(){
     const rows=container.querySelectorAll('.course-row');
-    let totalUQP=0,totalWQP=0,totalCr=0,validCount=0;
+    let totalUQP=0,totalWQP=0,totalCr=0,validCount=0,bonusCapped=false;
     const scale=use5Scale?5.0:4.0;
 
     rows.forEach(row=>{
@@ -301,6 +302,7 @@ import { readCourseDraft, restoreCourseDraft, decorateCourseRow, resetSettings }
       const weightedPoints=basePoints>0?Math.min(basePoints+bonus,scale):0;
       const credits=noCredits?1:parseFloat(row.querySelector('input[type="number"]')?.value||'0');
       if(!credits||credits<=0)return;
+      if(basePoints>0&&basePoints+bonus>scale)bonusCapped=true;
       totalUQP+=basePoints*credits;
       totalWQP+=weightedPoints*credits;
       totalCr+=credits;
@@ -315,6 +317,8 @@ import { readCourseDraft, restoreCourseDraft, decorateCourseRow, resetSettings }
     const prox=document.getElementById('proximity-msg');
     const statCr=document.getElementById('stat-credits');
     const statCo=document.getElementById('stat-courses');
+    const capNote=document.getElementById('cap-note');
+    if(capNote)capNote.hidden=!bonusCapped;
 
     document.getElementById('share-btn').disabled = validCount===0||totalCr===0;
     if(validCount===0||totalCr===0){
@@ -369,6 +373,11 @@ import { readCourseDraft, restoreCourseDraft, decorateCourseRow, resetSettings }
     container.innerHTML='';count=0;
     drafts.forEach(draft=>{const row=buildRow();restoreCourseDraft(row,draft);container.appendChild(row);});
     calc();
+  });
+
+  document.getElementById('cap-switch')?.addEventListener('click',()=>{
+    const on=document.getElementById('scale-toggle');
+    if(on){on.checked=true;on.dispatchEvent(new Event('change',{bubbles:true}));}
   });
 
   document.getElementById('add-btn')?.addEventListener('click',add);

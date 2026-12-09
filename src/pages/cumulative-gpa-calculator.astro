@@ -738,11 +738,15 @@ const exampleSimpleAverage = exampleTerms.reduce((sum, t) => sum + t.gpa, 0) / e
     error.hidden = true;
     input.after(error);
     input.setAttribute('aria-describedby', [input.getAttribute('aria-describedby'), error.id].filter(Boolean).join(' '));
+    // Someone who just cleared a field is about to type a new number; telling
+    // them it is empty mid-edit is noise. Wait for blur or the first digit.
+    const midEdit = () => document.activeElement === input && !hasEntry(input);
     input.addEventListener('input', () => {
       clearTimeout(validationTimers.get(input));
+      if (midEdit()) revealedFields.delete(input);
       recalculate();
       validationTimers.set(input, setTimeout(() => {
-        if (!input.isConnected) return;
+        if (!input.isConnected || midEdit()) return;
         revealedFields.add(input);
         refreshFieldErrors();
       }, 450));
