@@ -162,7 +162,7 @@ export function calculateWhatIfGPA(currentGPA, currentCredits, plannedCourses) {
 /** Format GPA to 2 decimal places */
 export function formatGPA(gpa) {
   if (gpa === null || gpa === undefined || isNaN(gpa)) return '—';
-  return gpa.toFixed(2);
+  return (Math.round(gpa*100+1e-9)/100).toFixed(2);
 }
 
 /** GPA color class: red < 2.0, yellow 2.0-2.9, green 3.0-3.49, blue 3.5+ */

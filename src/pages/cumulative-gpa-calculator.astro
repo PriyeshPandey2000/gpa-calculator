@@ -633,7 +633,7 @@ const exampleSimpleAverage = exampleTerms.reduce((sum, t) => sum + t.gpa, 0) / e
 
   function formatGPA(gpa: number | null): string {
     if (gpa === null || isNaN(gpa)) return '—';
-    return gpa.toFixed(2);
+    return (Math.round(gpa*100+1e-9)/100).toFixed(2);
   }
 
   function gpaColorHex(gpa: number | null): string {

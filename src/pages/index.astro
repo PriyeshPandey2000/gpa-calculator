@@ -657,7 +657,7 @@ import { createCalculatorFeedback } from '../scripts/calculator-feedback';
   }
 
   function formatGPA(g) {
-    return (g === null || isNaN(g)) ? '—' : g.toFixed(2);
+    return (g === null || isNaN(g)) ? '—' : (Math.round(g*100+1e-9)/100).toFixed(2);
   }
 
   function gpaColorClass(g) {

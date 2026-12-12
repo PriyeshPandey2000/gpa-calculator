@@ -658,7 +658,7 @@ import { decorateCourseRow } from '../scripts/course-drafts';
 
   function fmt(v: number | null): string {
     if (v === null || isNaN(v)) return '—';
-    return v.toFixed(2);
+    return (Math.round(v*100+1e-9)/100).toFixed(2);
   }
 
   function gpaColor(gpa: number | null): string {

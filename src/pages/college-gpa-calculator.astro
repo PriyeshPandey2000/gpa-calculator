@@ -672,7 +672,7 @@ import { readCourseDraft, restoreCourseDraft, decorateCourseRow, resetSettings }
   }
 
   function formatGPA(g) {
-    return (g === null || g === undefined || isNaN(g)) ? '—' : g.toFixed(2);
+    return (g === null || g === undefined || isNaN(g)) ? '—' : (Math.round(g*100+1e-9)/100).toFixed(2);
   }
 
   function gpaColorHex(g) {

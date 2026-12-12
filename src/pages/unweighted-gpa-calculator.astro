@@ -224,7 +224,7 @@ import { readCourseDraft, restoreCourseDraft, decorateCourseRow, resetSettings }
 
     const gpa=Math.round((totalQP/totalCr)*1000)/1000;
     const color=gpaColor(gpa);
-    if(res){res.textContent=gpa.toFixed(2);res.style.color=color;}
+    if(res){res.textContent=(Math.round(gpa*100+1e-9)/100).toFixed(2);res.style.color=color;}
     if(lbl){lbl.textContent=gpaLabel(gpa);lbl.style.color=color;}
     if(meter){meter.style.width=Math.min((gpa/4.0)*100,100)+'%';meter.style.background=color;}
     if(statCr)statCr.textContent=noCredits?`${validCount}`:totalCr.toFixed(1);
