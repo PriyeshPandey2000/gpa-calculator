@@ -11,6 +11,18 @@ type ResultState = {
   issues?: ValidationIssue[];
 };
 
+/**
+ * Calculators whose result already stays on screen have no mobile summary bar. They still
+ * get the funnel: this stand-in is never attached, so it is never shown and never counts
+ * as a "compact" exposure, and the full result is measured exactly as on other pages.
+ */
+function detachedSummary(): HTMLElement {
+  const el = document.createElement('div');
+  el.hidden = true;
+  el.innerHTML = '<span data-summary-primary></span><span data-summary-secondary></span><a data-summary-link></a>';
+  return el;
+}
+
 /** One controller per calculator; defaults/restoration never enter the funnel. */
 export function createCalculatorFeedback({ root, calculator, result, numbers }: {
   root: HTMLElement;
@@ -18,7 +30,7 @@ export function createCalculatorFeedback({ root, calculator, result, numbers }: 
   result: HTMLElement;
   numbers: HTMLElement[];
 }) {
-  const summary = root.querySelector<HTMLElement>('[data-calculator-summary]')!;
+  const summary = root.querySelector<HTMLElement>('[data-calculator-summary]') ?? detachedSummary();
   const primary = summary.querySelector<HTMLElement>('[data-summary-primary]')!;
   const secondary = summary.querySelector<HTMLElement>('[data-summary-secondary]')!;
   const link = summary.querySelector<HTMLAnchorElement>('[data-summary-link]')!;
@@ -146,12 +158,13 @@ export function createCalculatorFeedback({ root, calculator, result, numbers }: 
   function markIntent(event: Event) {
     if (!event.isTrusted || !(event.target instanceof Element)) return;
     const input = event.target.closest('input, select, button');
-    if (!input || input.matches('input[type="text"], [data-summary-link]')) return;
-    if (event.type === 'click' && !input.matches('.credits-step, [data-remove-sem], [data-remove-course], .remove-course-btn, #add-course-btn, #add-semester-btn, [aria-label="Add course to this semester"], [aria-label^="Remove course"], [aria-label="Remove this semester"], [role="tab"]')) return;
+    // Text boxes are names, except the grade-mix class counts, which are the calculation itself.
+    if (!input || input.matches('input[type="text"]:not([data-grade]), [data-summary-link]')) return;
+    if (event.type === 'click' && !input.matches('.credits-step, .mix-btn, [data-remove-sem], [data-remove-course], .remove-course-btn, #add-course-btn, #add-semester-btn, [aria-label="Add course to this semester"], [aria-label^="Remove course"], [aria-label="Remove this semester"], [role="tab"]')) return;
     if (event.type === 'keydown' && (!(event instanceof KeyboardEvent) || !input.matches('[role="tab"]') || !['ArrowLeft', 'ArrowRight'].includes(event.key))) return;
     if (!intentional) {
       // Opening a mode or adding default rows is not a calculation attempt.
-      if (!input.matches('input[type="number"], select, .credits-step')) return;
+      if (!input.matches('input[type="number"], select, .credits-step, .mix-btn, input[data-grade]')) return;
       intentional = true;
       startedAt = performance.now();
       capture('calculator_started');

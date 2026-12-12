@@ -287,6 +287,16 @@ const schemas = [
         }
       });
 
+      // Number boxes: focusing one selects what is in it, so typing 1 over a 3 gives 1
+      // instead of 31 (or a second tap to clear it). Recordings show people fighting this
+      // with the spinner arrows instead.
+      document.addEventListener('focusin', (e) => {
+        const el = e.target as HTMLInputElement | null;
+        if (el?.tagName === 'INPUT' && el.type === 'number' && el.closest('[data-calculator-root], .calculator-workspace, .cumulative-calculator, main')) {
+          requestAnimationFrame(() => { if (document.activeElement === el) el.select(); });
+        }
+      });
+
       // Mobile menu
       const menuToggle = document.getElementById('mobile-menu-toggle');
       const mobileMenu = document.getElementById('mobile-menu');

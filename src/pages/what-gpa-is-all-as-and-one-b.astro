@@ -119,7 +119,7 @@ const faqSchema = {
   <section class="max-w-3xl mx-auto px-4 pt-8" aria-labelledby="mix-calc-title">
     <div class="mix-calc" data-mix-calc data-points={JSON.stringify(POINTS)}>
       <h2 id="mix-calc-title" class="mix-title">Grade mix GPA calculator</h2>
-      <p class="mix-sub">How many classes did you get of each grade? Every class counts the same. For different credit hours, use the <a href="/">full GPA calculator</a>.</p>
+      <p class="mix-sub">How many classes did you get of each grade? Every class counts the same. Hold + or − to count faster. For different credit hours, use the <a href="/">full GPA calculator</a>.</p>
       <div class="mix-grid">
         {mixGrades.map(({ grade, points, start }) => (
           <div class="mix-tile">
@@ -133,9 +133,9 @@ const faqSchema = {
         ))}
       </div>
       <div class="mix-result" role="status" aria-live="polite">
-        <div class="mix-gpa"><span data-mix-gpa>{fmt(startPoints / startTotal)}</span> <small>GPA</small></div>
+        <div class="mix-gpa"><span data-mix-gpa>{fmt(startPoints / startTotal)}</span> <small>GPA</small> <span class="mix-delta" data-mix-delta hidden></span></div>
         <p class="mix-detail" data-mix-detail>{startTotal} classes · {startPoints.toFixed(1)} grade points ÷ {startTotal}</p>
-        <button type="button" class="btn btn-secondary btn-sm" data-mix-reset>Reset to 4 A's and 1 B</button>
+        <button type="button" class="btn btn-secondary btn-sm mix-reset" data-mix-reset disabled aria-label="Reset to 4 A's and 1 B"><span class="mix-reset-short">Reset</span><span class="mix-reset-long">Reset to 4 A's and 1 B</span></button>
       </div>
     </div>
   </section>
@@ -262,6 +262,8 @@ const faqSchema = {
 </Layout>
 
 <script>
+import { createCalculatorFeedback } from '../scripts/calculator-feedback';
+
 document.querySelectorAll('.faq-question').forEach(btn => {
   btn.addEventListener('click', () => {
     const item = btn.closest('.faq-item');
@@ -276,39 +278,103 @@ document.querySelectorAll<HTMLElement>('[data-mix-calc]').forEach((root) => {
   const points: Record<string, number> = JSON.parse(root.dataset.points || '{}');
   const inputs = [...root.querySelectorAll<HTMLInputElement>('input[data-grade]')];
   const gpaEl = root.querySelector<HTMLElement>('[data-mix-gpa]')!;
+  const deltaEl = root.querySelector<HTMLElement>('[data-mix-delta]')!;
   const detail = root.querySelector<HTMLElement>('[data-mix-detail]')!;
-  const MAX = 30;
+  const resetBtn = root.querySelector<HTMLButtonElement>('[data-mix-reset]')!;
+  // Same funnel as the other calculators (started, result updated, result viewed). Only event
+  // names and counts of grade categories leave the page, never the grades or the GPA.
+  const feedback = createCalculatorFeedback({
+    root, calculator: 'grade_mix', result: root.querySelector<HTMLElement>('.mix-result')!, numbers: [gpaEl],
+  });
+  const MAX = 99;
+  const defaultFor = (grade?: string) => (grade === 'A' ? 4 : grade === 'B' ? 1 : 0);
   const count = (input: HTMLInputElement) => Math.min(MAX, parseInt(input.value.replace(/\D/g, ''), 10) || 0);
 
-  const render = () => {
+  // The GPA before the latest change, so people testing "what if I get a B+"
+  // can see how far each change moved it without remembering the last number.
+  let shown: number | null = null;
+  const round2 = (x: number) => Math.round(x * 100 + 1e-9) / 100;
+
+  const render = (opts: { quietDelta?: boolean } = {}) => {
     let classes = 0, total = 0;
     inputs.forEach((input) => { const n = count(input); classes += n; total += n * points[input.dataset.grade!]; });
+    // Reset only offers itself when there is something to reset.
+    resetBtn.disabled = inputs.every((input) => count(input) === defaultFor(input.dataset.grade));
+    const report = (primary: string) => feedback.update({
+      validity: classes ? 'complete' : 'empty', mode: 'grade_mix', primary,
+      // In memory only, to notice a changed result; never sent anywhere.
+      signature: inputs.map(count).join(','),
+      includedRows: inputs.filter((input) => count(input) > 0).length, excludedRows: 0,
+    });
     if (!classes) {
       gpaEl.textContent = '–.––';
       gpaEl.style.color = 'var(--color-hairline-strong)';
       detail.textContent = 'Add at least one class to see your GPA.';
+      deltaEl.hidden = true;
+      shown = null;
+      report('');
       return;
     }
     gpaEl.style.color = '';
-    gpaEl.textContent = (Math.round((total / classes) * 100 + 1e-9) / 100).toFixed(2);
+    const next = round2(total / classes);
+    gpaEl.textContent = next.toFixed(2);
     detail.textContent = `${classes} ${classes === 1 ? 'class' : 'classes'} · ${total.toFixed(1)} grade points ÷ ${classes}`;
+    const diff = shown === null || opts.quietDelta ? 0 : round2(next - shown);
+    if (diff) {
+      deltaEl.textContent = `${diff > 0 ? '▲ +' : '▼ −'}${Math.abs(diff).toFixed(2)}`;
+      deltaEl.dataset.dir = diff > 0 ? 'up' : 'down';
+      deltaEl.hidden = false;
+    } else if (opts.quietDelta || shown === null) {
+      deltaEl.hidden = true;
+    }
+    shown = next;
+    report(`GPA ${next.toFixed(2)}`);
+  };
+
+  const step = (input: HTMLInputElement, by: number) => {
+    input.value = String(Math.max(0, Math.min(MAX, count(input) + by)));
+    render();
   };
 
   inputs.forEach((input) => {
-    input.addEventListener('input', render);
+    input.addEventListener('input', () => render());
     input.addEventListener('blur', () => { input.value = String(count(input)); render(); });
+    // Typing a number should replace the old one, not append to it.
+    input.addEventListener('focus', () => requestAnimationFrame(() => input.select()));
   });
+
+  // Tap once to count once; press and hold to keep counting, a bit faster the longer it is held.
   root.querySelectorAll<HTMLButtonElement>('.mix-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const input = btn.closest('.mix-tile')!.querySelector<HTMLInputElement>('input')!;
-      input.value = String(Math.max(0, Math.min(MAX, count(input) + Number(btn.dataset.step))));
-      render();
+    const input = btn.closest('.mix-tile')!.querySelector<HTMLInputElement>('input')!;
+    const by = Number(btn.dataset.step);
+    let delay: ReturnType<typeof setTimeout> | undefined;
+    let ticks = 0;
+    const stop = () => { clearTimeout(delay); delay = undefined; };
+    const repeat = () => {
+      step(input, by);
+      ticks += 1;
+      delay = setTimeout(repeat, Math.max(45, 130 - ticks * 6));
+    };
+    btn.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0) return;
+      ticks = 0;
+      step(input, by);
+      delay = setTimeout(repeat, 380);
     });
+    ['pointerup', 'pointerleave', 'pointercancel', 'blur'].forEach((type) => btn.addEventListener(type, stop));
+    // A tap already counted on pointerdown; only keyboard activation (detail 0) needs the click.
+    btn.addEventListener('click', (event) => { if (event.detail === 0) step(input, by); });
+    // Long-press on a phone would otherwise open the text-selection or context menu.
+    btn.addEventListener('contextmenu', (event) => event.preventDefault());
   });
-  root.querySelector('[data-mix-reset]')!.addEventListener('click', () => {
-    inputs.forEach((input) => { input.value = input.dataset.grade === 'A' ? '4' : input.dataset.grade === 'B' ? '1' : '0'; });
-    render();
+
+  resetBtn.addEventListener('click', () => {
+    inputs.forEach((input) => { input.value = String(defaultFor(input.dataset.grade)); });
+    // Putting the defaults back is not a new calculation, so it does not count as a result.
+    feedback.reset();
+    render({ quietDelta: true });
   });
+  render({ quietDelta: true });
 });
 </script>
 
@@ -325,7 +391,26 @@ document.querySelectorAll<HTMLElement>('[data-mix-calc]').forEach((root) => {
   .mix-step .input { width: 100%; min-width: 0; height: 44px; padding-inline: 4px; text-align: center; font-variant-numeric: tabular-nums; }
   .mix-btn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; background: var(--color-canvas); color: var(--color-ink); border: 1px solid var(--color-hairline-strong); border-radius: 8px; font-size: 1.125rem; cursor: pointer; }
   .mix-btn:hover { background: var(--color-canvas-soft-2); }
+  .mix-btn:active { background: var(--color-canvas-soft-2); transform: scale(0.96); }
+  .mix-btn { touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
   .mix-result { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--color-hairline); }
+  .mix-delta { margin-left: 0.5rem; font-size: 0.875rem; font-weight: 650; font-variant-numeric: tabular-nums; vertical-align: middle; }
+  .mix-delta[data-dir="up"] { color: var(--color-success); }
+  .mix-delta[data-dir="down"] { color: var(--color-error); }
+  .mix-reset:disabled { opacity: 0.45; cursor: default; }
+  .mix-reset-short { display: none; }
+  @media (max-width: 639px) { .mix-reset-short { display: inline; } .mix-reset-long { display: none; } }
+  /* On a phone the grid is taller than the screen's visible slice, so the result
+     would sit below the fold while someone taps. Keep it pinned to the bottom of
+     the calculator until its own bottom edge scrolls into view. */
+  @media (max-width: 639px) {
+    /* One compact row (number left, Reset right) so the bar never hides the boxes being edited. */
+    .mix-result { position: sticky; bottom: 0; z-index: 10; flex-wrap: nowrap; justify-content: space-between; gap: 0.75rem; margin: 1.25rem -1.25rem -1.25rem; padding: 0.5rem 1.25rem calc(0.5rem + env(safe-area-inset-bottom, 0px)); background: var(--color-canvas); border-radius: 0 0 var(--radius-lg, 12px) var(--radius-lg, 12px); box-shadow: 0 -6px 14px -10px rgb(0 0 0 / 0.35); }
+    .mix-gpa { font-size: 2rem !important; white-space: nowrap; }
+    .mix-detail { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .mix-reset { flex-shrink: 0; min-height: 44px; }
+    .mix-tile .input, .mix-btn { scroll-margin-bottom: 6rem; }
+  }
   .mix-gpa { font-size: 2.5rem; line-height: 1; font-weight: 700; color: var(--color-ink); font-variant-numeric: tabular-nums; }
   .mix-gpa small { font-size: 0.875rem; font-weight: 600; color: var(--color-mute); }
   .mix-detail { flex: 1 1 12rem; margin: 0; font-size: 0.9375rem; color: var(--color-body); }

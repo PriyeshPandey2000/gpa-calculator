@@ -123,6 +123,11 @@ a:hover { text-decoration: underline; }
 .prose table th { background: var(--color-canvas-soft-2); padding: 0.6rem 0.875rem; text-align: left; font-weight: 600; border-bottom: 2px solid var(--color-hairline); }
 .prose table td { padding: 0.6rem 0.875rem; border-bottom: 1px solid var(--color-hairline); color: var(--color-body); }
 .prose table tr:last-child td { border-bottom: none; }
+/* Wide tables scroll inside themselves on phones instead of making the whole page scroll sideways. */
+@media (max-width: 639px) {
+  .prose table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .prose table th, .prose table td { white-space: nowrap; }
+}
 
 /* ============================================================
    Cards
