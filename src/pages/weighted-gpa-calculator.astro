@@ -332,12 +332,12 @@ import { readCourseDraft, restoreCourseDraft, decorateCourseRow, resetSettings }
       return;
     }
 
-    const uw=Math.round((totalUQP/totalCr)*1000)/1000;
-    const w=Math.round((totalWQP/totalCr)*1000)/1000;
+    const uw=Math.round((totalUQP/totalCr)*1000000)/1000000;
+    const w=Math.round((totalWQP/totalCr)*1000000)/1000000;
     const color=gpaColor(uw);
 
-    if(uwGPA){uwGPA.textContent=uw.toFixed(2);uwGPA.style.color=color;}
-    if(wGPA){wGPA.textContent=w.toFixed(2);wGPA.style.color=color;}
+    if(uwGPA){uwGPA.textContent=(Math.round(uw*100+1e-9)/100).toFixed(2);uwGPA.style.color=color;}
+    if(wGPA){wGPA.textContent=(Math.round(w*100+1e-9)/100).toFixed(2);wGPA.style.color=color;}
     if(label)label.textContent=gpaLabel(uw);
     if(mU){mU.style.width=Math.min((uw/4.0)*100,100)+'%';mU.style.background=color;}
     if(mW){mW.style.width=Math.min((w/scale)*100,100)+'%';mW.style.background=color;}

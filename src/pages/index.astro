@@ -657,7 +657,7 @@ import { createCalculatorFeedback } from '../scripts/calculator-feedback';
   }
 
   function formatGPA(g) {
-    return (g === null || isNaN(g)) ? '—' : g.toFixed(2);
+    return (g === null || isNaN(g)) ? '—' : (Math.round(g*100+1e-9)/100).toFixed(2);
   }
 
   function gpaColorClass(g) {
@@ -899,7 +899,7 @@ import { createCalculatorFeedback } from '../scripts/calculator-feedback';
       return;
     }
 
-    const gpa = Math.round((totalQP / totalCr) * 1000) / 1000;
+    const gpa = Math.round((totalQP/totalCr)*1000000)/1000000;
     showResult(gpa, totalCr, totalQP);
   }
 
@@ -934,7 +934,7 @@ import { createCalculatorFeedback } from '../scripts/calculator-feedback';
     const pct = Math.min(Math.max((gpa / 4.0) * 100, 0), 100);
     meterFill.style.width      = pct + '%';
     meterFill.style.background = hexCol;
-    document.getElementById('gpa-meter')?.setAttribute('aria-valuenow', gpa.toFixed(2));
+    document.getElementById('gpa-meter')?.setAttribute('aria-valuenow', formatGPA(gpa));
 
     // Totals
     if (totalCrEl) totalCrEl.textContent = totalCr % 1 === 0 ? String(totalCr) : totalCr.toFixed(1);
