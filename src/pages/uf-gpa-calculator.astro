@@ -180,7 +180,7 @@ document.querySelectorAll('.faq-question').forEach(btn => {
     const res=document.getElementById('gpa-result');const lbl=document.getElementById('gpa-label');
     const meter=document.getElementById('gpa-meter');const prox=document.getElementById('proximity');
     if(tCr===0){if(res){res.textContent='—';res.style.color='var(--color-mute)';}if(lbl)lbl.textContent='Enter courses above';if(meter)meter.style.width='0%';if(prox)prox.textContent='';return;}
-    const gpa=Math.round((tQP/tCr)*1000)/1000;const color=gpaColor(gpa);
+    const gpa=Math.round((tQP/tCr)*1000000)/1000000;const color=gpaColor(gpa);
     if(res){res.textContent=(Math.round(gpa*100+1e-9)/100).toFixed(2);res.style.color=color;}
     if(lbl){lbl.textContent=gpaLabel(gpa);lbl.style.color=color;}
     if(meter){meter.style.width=Math.min((gpa/4.0)*100,100)+'%';meter.style.background=color;}

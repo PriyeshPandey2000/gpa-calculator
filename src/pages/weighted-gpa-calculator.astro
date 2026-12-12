@@ -332,8 +332,8 @@ import { readCourseDraft, restoreCourseDraft, decorateCourseRow, resetSettings }
       return;
     }
 
-    const uw=Math.round((totalUQP/totalCr)*1000)/1000;
-    const w=Math.round((totalWQP/totalCr)*1000)/1000;
+    const uw=Math.round((totalUQP/totalCr)*1000000)/1000000;
+    const w=Math.round((totalWQP/totalCr)*1000000)/1000000;
     const color=gpaColor(uw);
 
     if(uwGPA){uwGPA.textContent=(Math.round(uw*100+1e-9)/100).toFixed(2);uwGPA.style.color=color;}

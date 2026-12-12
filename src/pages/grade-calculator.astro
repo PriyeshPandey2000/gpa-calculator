@@ -621,7 +621,7 @@ const faqSchema = {
     if (weightTotal) weightTotal.textContent = totalWeight.toFixed(1);
     if (weightWarning) weightWarning.style.display = (totalWeight > 0 && !weightOk) ? 'flex' : 'none';
     if (gradedNote && gradedNoteText) {
-      const show = weightOk && breakdown.length > 0 && ungraded.length > 0;
+      const show = breakdown.length > 0 && ungraded.length > 0;
       gradedNote.style.display = show ? 'flex' : 'none';
       if (show) {
         const pctDone = Math.round(gradedWeight * 10) / 10;
@@ -663,7 +663,7 @@ const faqSchema = {
           <td class="px-3 py-2 font-medium text-sm" style="color:var(--color-ink);border-bottom:1px solid var(--color-brand-soft);">${escapeHtml(row.name)}</td>
           <td class="px-3 py-2 text-center tabular text-sm" style="color:var(--color-body);border-bottom:1px solid var(--color-brand-soft);">${row.weight}%</td>
           <td class="px-3 py-2 text-center tabular text-sm" style="color:var(--color-body);border-bottom:1px solid var(--color-brand-soft);">${row.pct.toFixed(1)}%</td>
-          <td class="px-3 py-2 text-center tabular text-sm font-semibold" style="color:var(--color-brand);border-bottom:1px solid var(--color-brand-soft);">+${row.contribution.toFixed(2)}%</td>
+          <td class="px-3 py-2 text-center tabular text-sm font-semibold" style="color:var(--color-brand);border-bottom:1px solid var(--color-brand-soft);">+${(row.contribution * 100 / gradedWeight).toFixed(2)}%</td>
         `;
         breakdownBody.appendChild(tr);
       });
@@ -672,7 +672,7 @@ const faqSchema = {
       total.style.background = 'var(--color-brand-bg)';
       total.innerHTML = `
         <td class="px-3 py-2 font-semibold text-sm" style="color:var(--color-ink);">Total</td>
-        <td class="px-3 py-2 text-center tabular text-sm font-semibold" style="color:${weightOk ? 'var(--color-success)' : 'var(--color-warning)'};">${totalWeight.toFixed(1)}%</td>
+        <td class="px-3 py-2 text-center tabular text-sm font-semibold" style="color:${weightOk ? 'var(--color-success)' : 'var(--color-warning)'};">${(ungraded.length ? gradedWeight : totalWeight).toFixed(1)}%</td>
         <td class="px-3 py-2"></td>
         <td class="px-3 py-2 text-center tabular text-sm font-bold" style="color:${color};">${grade.toFixed(1)}% (${letter})</td>
       `;

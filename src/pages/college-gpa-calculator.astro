@@ -1283,7 +1283,7 @@ import { readCourseDraft, restoreCourseDraft, decorateCourseRow, resetSettings }
       if (badge) {
         badge.hidden = gpa === null;
         if (gpa !== null) {
-          badge.textContent = `${gpa.toFixed(2)} GPA`;
+          badge.textContent = `${formatGPA(gpa)} GPA`;
           badge.style.color = gpaColorHex(gpa);
           badge.style.background = 'var(--color-canvas-soft-2)';
         } else {

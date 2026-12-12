@@ -124,7 +124,7 @@ a:hover { text-decoration: underline; }
 .prose table td { padding: 0.6rem 0.875rem; border-bottom: 1px solid var(--color-hairline); color: var(--color-body); }
 .prose table tr:last-child td { border-bottom: none; }
 /* Wide tables scroll inside themselves on phones instead of making the whole page scroll sideways. */
-@media (max-width: 639px) {
+@media (max-width: 767px) {
   /* min-width: 0 lets a grid column shrink to the screen instead of growing to its widest table. */
   .prose { min-width: 0; }
   .prose table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -604,8 +604,8 @@ label {
 
 /* The semester title in the high-school calculator is an editable field that looks like
    plain text. A dashed underline says "you can change this" and a taller box is easy to tap. */
-input[aria-label="Semester name"] {
+.hs-sem-name {
   border-bottom: 1px dashed var(--color-hairline-strong);
   min-height: 44px;
 }
-input[aria-label="Semester name"]:focus { border-bottom-color: var(--color-brand); }
+.hs-sem-name:focus { border-bottom-color: var(--color-brand); }

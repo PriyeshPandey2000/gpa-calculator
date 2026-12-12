@@ -222,7 +222,7 @@ import { readCourseDraft, restoreCourseDraft, decorateCourseRow, resetSettings }
       return;
     }
 
-    const gpa=Math.round((totalQP/totalCr)*1000)/1000;
+    const gpa=Math.round((totalQP/totalCr)*1000000)/1000000;
     const color=gpaColor(gpa);
     if(res){res.textContent=(Math.round(gpa*100+1e-9)/100).toFixed(2);res.style.color=color;}
     if(lbl){lbl.textContent=gpaLabel(gpa);lbl.style.color=color;}

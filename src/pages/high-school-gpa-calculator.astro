@@ -662,6 +662,8 @@ import { createCalculatorFeedback } from '../scripts/calculator-feedback';
     return 'F';
   }
 
+  function fmtGpa(g) { return (Math.round(g*100+1e-9)/100).toFixed(2); }
+
   function fmt(g) {
     return (g === null || isNaN(g)) ? '—' : (Math.round(g*100+1e-9)/100).toFixed(2);
   }
@@ -840,7 +842,7 @@ import { createCalculatorFeedback } from '../scripts/calculator-feedback';
     const labelInput = document.createElement('input');
     labelInput.type = 'text';
     labelInput.value = label;
-    labelInput.className = 'font-semibold text-sm bg-transparent border-none outline-none';
+    labelInput.className = 'hs-sem-name font-semibold text-sm bg-transparent border-none outline-none';
     labelInput.style.cssText = 'color: var(--color-ink); font-family: var(--font-sans); min-width: 120px; max-width: 200px;';
     labelInput.setAttribute('aria-label', 'Semester name');
     labelInput.addEventListener('input', recalculate);
@@ -1097,8 +1099,8 @@ import { createCalculatorFeedback } from '../scripts/calculator-feedback';
       return;
     }
 
-    const uwGpa = Math.round((cumulativeUWQP / cumulativeCr) * 1000) / 1000;
-    const wGpa  = Math.round((cumulativeWQP  / cumulativeCr) * 1000) / 1000;
+    const uwGpa = Math.round((cumulativeUWQP/cumulativeCr)*1000000)/1000000;
+    const wGpa  = Math.round((cumulativeWQP  / cumulativeCr) * 1000000) / 1000000;
 
     showResult(uwGpa, wGpa, cumulativeCr, cumulativeUWQP);
   }
@@ -1126,7 +1128,7 @@ import { createCalculatorFeedback } from '../scripts/calculator-feedback';
     const uwPct = Math.min(Math.max((uwGpa / 4.0) * 100, 0), 100);
     uwMeterEl.style.width = uwPct + '%';
     uwMeterEl.style.background = uwColor;
-    uwMeterEl.setAttribute('aria-valuenow', uwGpa.toFixed(2));
+    uwMeterEl.setAttribute('aria-valuenow', fmtGpa(uwGpa));
 
     // Weighted
     wGpaEl.textContent = fmt(wGpa);
@@ -1135,7 +1137,7 @@ import { createCalculatorFeedback } from '../scripts/calculator-feedback';
     const wPct = Math.min(Math.max((wGpa / 5.0) * 100, 0), 100);
     wMeterEl.style.width = wPct + '%';
     wMeterEl.style.background = wColor;
-    wMeterEl.setAttribute('aria-valuenow', wGpa.toFixed(2));
+    wMeterEl.setAttribute('aria-valuenow', fmtGpa(wGpa));
 
     // Stats
     totalCreditsEl.textContent = totalCr % 1 === 0 ? String(totalCr) : totalCr.toFixed(1);

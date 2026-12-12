@@ -1045,7 +1045,7 @@ const exampleSimpleAverage = exampleTerms.reduce((sum, t) => sum + t.gpa, 0) / e
       });
 
       if (runningCr > 0) {
-        cumGPA = Math.round((runningQP / runningCr) * 1000) / 1000;
+        cumGPA = Math.round((runningQP/runningCr)*1000000)/1000000;
         totalCredits = runningCr;
       }
 
@@ -1083,11 +1083,11 @@ const exampleSimpleAverage = exampleTerms.reduce((sum, t) => sum + t.gpa, 0) / e
       if (validPrev && (validNew || prevCr > 0)) {
         const totalQP = (prevGPA * prevCr) + newQP;
         const totalCr = prevCr + newCr;
-        cumGPA       = Math.round((totalQP / totalCr) * 1000) / 1000;
+        cumGPA       = Math.round((totalQP/totalCr)*1000000)/1000000;
         totalCredits  = totalCr;
       } else if (!validPrev && validNew) {
         // Only new semester data
-        cumGPA = newCr > 0 ? Math.round((newQP / newCr) * 1000) / 1000 : null;
+        cumGPA = newCr > 0 ? Math.round((newQP/newCr)*1000000)/1000000 : null;
         totalCredits = newCr;
       }
     }

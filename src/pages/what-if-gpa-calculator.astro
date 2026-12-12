@@ -904,7 +904,7 @@ import { decorateCourseRow } from '../scripts/course-drafts';
 
     // Delta badge
     if (before !== null && after !== null) {
-      const delta = after - before;
+      const delta = (Math.round(after*100+1e-9) - Math.round(before*100+1e-9)) / 100; // difference of the numbers shown, so the badge always matches them
       const sign  = delta > 0 ? '+' : '';
       wiDelta.textContent = `${sign}${delta.toFixed(2)}`;
       if (Math.abs(delta) < 0.005) {
@@ -937,11 +937,11 @@ import { decorateCourseRow } from '../scripts/course-drafts';
 
     wiBarBefore.style.width      = `${beforePct}%`;
     wiBarBefore.style.background = before !== null ? gpaColor(before) : 'var(--color-mute)';
-    wiPctBeforeLabel.textContent = before !== null ? `${before.toFixed(2)} / 4.00` : '—';
+    wiPctBeforeLabel.textContent = before !== null ? `${fmt(before)} / 4.00` : '—';
 
     wiBarAfter.style.width      = `${afterPct}%`;
     wiBarAfter.style.background = after !== null ? gpaColor(after) : 'var(--color-brand)';
-    wiPctAfterLabel.textContent = after !== null ? `${after.toFixed(2)} / 4.00` : '—';
+    wiPctAfterLabel.textContent = after !== null ? `${fmt(after)} / 4.00` : '—';
 
     // Credits breakdown
     wiCreditsCurrent.textContent = currentCr > 0 ? currentCr.toString() : '—';
@@ -996,7 +996,7 @@ import { decorateCourseRow } from '../scripts/course-drafts';
     labelEl.textContent = gpaLabel(gpa);
 
     if (before !== null) {
-      const delta = gpa - before;
+      const delta = (Math.round(gpa*100+1e-9) - Math.round(before*100+1e-9)) / 100;
       const sign  = delta > 0 ? '+' : '';
       deltaEl.textContent = `${sign}${delta.toFixed(2)}`;
       deltaEl.style.color = delta > 0 ? 'var(--color-gpa-green)' : (delta < 0 ? 'var(--color-gpa-red)' : 'var(--color-mute)');

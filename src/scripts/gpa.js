@@ -99,7 +99,7 @@ export function calculateGPA(courses, weighted = false, scale = 4.0) {
   if (totalCredits === 0) return null;
 
   return {
-    gpa: Math.round((totalQualityPoints / totalCredits) * 1000) / 1000,
+    gpa: Math.round((totalQualityPoints / totalCredits) * 1000000) / 1000000,
     totalCredits,
     totalQualityPoints,
   };
@@ -122,7 +122,7 @@ export function calculateCumulativeGPA(prevGPA, prevCredits, newQualityPoints, n
   if (totalCr === 0) return null;
 
   return {
-    gpa: Math.round((totalQP / totalCr) * 1000) / 1000,
+    gpa: Math.round((totalQP / totalCr) * 1000000) / 1000000,
     totalCredits: totalCr,
     totalQualityPoints: totalQP,
   };
@@ -146,7 +146,7 @@ export function calculateWhatIfGPA(currentGPA, currentCredits, plannedCourses) {
 
   if (totalCr === 0) return null;
 
-  const newGPA = Math.round((totalQP / totalCr) * 1000) / 1000;
+  const newGPA = Math.round((totalQP / totalCr) * 1000000) / 1000000;
 
   return {
     newGPA,
