@@ -39,8 +39,8 @@ const MAX_WEIGHTED = 5.0;
 // A failing grade earns no bonus, and no class is worth more than the maximum.
 const weightedPoints = (points: number, type: string) =>
   points > 0 ? Math.min(points + BONUS[type], MAX_WEIGHTED) : 0;
-// Same rounding as the calculator: three decimals, then two shown.
-const fmt = (x: number) => (Math.round(x * 1000) / 1000).toFixed(2);
+// Same rounding as the calculator: half-up to two decimals.
+const fmt = (x: number) => (Math.round(x * 100 + 1e-9) / 100).toFixed(2);
 const one = (x: number) => x.toFixed(1);
 
 // Grade-by-course-type table.
@@ -662,8 +662,6 @@ import { createCalculatorFeedback } from '../scripts/calculator-feedback';
     return 'F';
   }
 
-  function fmtGpa(g) { return (Math.round(g*100+1e-9)/100).toFixed(2); }
-
   function fmt(g) {
     return (g === null || isNaN(g)) ? '—' : (Math.round(g*100+1e-9)/100).toFixed(2);
   }
@@ -1128,7 +1126,7 @@ import { createCalculatorFeedback } from '../scripts/calculator-feedback';
     const uwPct = Math.min(Math.max((uwGpa / 4.0) * 100, 0), 100);
     uwMeterEl.style.width = uwPct + '%';
     uwMeterEl.style.background = uwColor;
-    uwMeterEl.setAttribute('aria-valuenow', fmtGpa(uwGpa));
+    uwMeterEl.setAttribute('aria-valuenow', fmt(uwGpa));
 
     // Weighted
     wGpaEl.textContent = fmt(wGpa);
@@ -1137,7 +1135,7 @@ import { createCalculatorFeedback } from '../scripts/calculator-feedback';
     const wPct = Math.min(Math.max((wGpa / 5.0) * 100, 0), 100);
     wMeterEl.style.width = wPct + '%';
     wMeterEl.style.background = wColor;
-    wMeterEl.setAttribute('aria-valuenow', fmtGpa(wGpa));
+    wMeterEl.setAttribute('aria-valuenow', fmt(wGpa));
 
     // Stats
     totalCreditsEl.textContent = totalCr % 1 === 0 ? String(totalCr) : totalCr.toFixed(1);

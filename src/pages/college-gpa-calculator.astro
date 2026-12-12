@@ -1255,7 +1255,7 @@ import { readCourseDraft, restoreCourseDraft, decorateCourseRow, resetSettings }
       totalQP += pts * credits;
       totalCr += credits;
     });
-    return { totalQP, totalCr, gpa: totalCr > 0 ? totalQP / totalCr : null };
+    return { totalQP, totalCr, gpa: totalCr > 0 ? Math.round((totalQP / totalCr) * 1000000) / 1000000 : null };
   }
 
   function recalculate() {
@@ -1299,7 +1299,7 @@ import { readCourseDraft, restoreCourseDraft, decorateCourseRow, resetSettings }
     });
 
     const semCount = semBlocks.length;
-    const cumGPA = allCr > 0 ? allQP / allCr : null;
+    const cumGPA = allCr > 0 ? Math.round((allQP / allCr) * 1000000) / 1000000 : null;
 
     // Display: if 1 semester, show semester GPA only
     // If multiple, show last semester GPA as "Semester GPA" and cumulative below
@@ -1345,7 +1345,7 @@ import { readCourseDraft, restoreCourseDraft, decorateCourseRow, resetSettings }
     if (validPrev && validNew) {
       totalQP = prevGPA * prevCr + newQP;
       totalCr = prevCr + newCr;
-      cumGPA = totalQP / totalCr;
+      cumGPA = Math.round((totalQP / totalCr) * 1000000) / 1000000;
     } else if (!validPrev && validNew) {
       cumGPA = semGPA;
       totalCr = newCr;

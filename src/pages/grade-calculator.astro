@@ -621,7 +621,7 @@ const faqSchema = {
     if (weightTotal) weightTotal.textContent = totalWeight.toFixed(1);
     if (weightWarning) weightWarning.style.display = (totalWeight > 0 && !weightOk) ? 'flex' : 'none';
     if (gradedNote && gradedNoteText) {
-      const show = breakdown.length > 0 && ungraded.length > 0;
+      const show = breakdown.length > 0 && gradedWeight > 0 && ungraded.length > 0;
       gradedNote.style.display = show ? 'flex' : 'none';
       if (show) {
         const pctDone = Math.round(gradedWeight * 10) / 10;

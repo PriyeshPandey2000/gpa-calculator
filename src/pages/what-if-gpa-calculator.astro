@@ -876,10 +876,10 @@ import { decorateCourseRow } from '../scripts/course-drafts';
       const existingQP = currentGPA * currentCredits;
       const totalQP    = existingQP + plannedQP;
       const totalCr    = currentCredits + plannedCredits;
-      projectedGPA     = Math.round((totalQP / totalCr) * 10000) / 10000;
+      projectedGPA     = Math.round((totalQP / totalCr) * 1000000) / 1000000;
     } else if (!hasCurrentGPA && !hasCurrentCredits && hasPlanned) {
       // Only planned data — show planned-only semester GPA
-      projectedGPA = Math.round((plannedQP / plannedCredits) * 10000) / 10000;
+      projectedGPA = Math.round((plannedQP / plannedCredits) * 1000000) / 1000000;
     }
 
     updateResultPanel(beforeGPA, projectedGPA, hasCurrentCredits ? currentCredits : 0, plannedCredits);
@@ -964,7 +964,7 @@ import { decorateCourseRow } from '../scripts/course-drafts';
     if (before !== null && beforeCr > 0) {
       const existingQP = before * beforeCr;
       const newQP      = gradePoints * plannedCr;
-      return Math.round(((existingQP + newQP) / (beforeCr + plannedCr)) * 10000) / 10000;
+      return Math.round(((existingQP + newQP) / (beforeCr + plannedCr)) * 1000000) / 1000000;
     }
     if (before === null || beforeCr === 0) {
       // Only planned scenario
