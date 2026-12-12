@@ -951,16 +951,51 @@ import { createCalculatorFeedback } from '../scripts/calculator-feedback';
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
       Add Course
     `;
-    addCourseBtn.addEventListener('click', () => {
-      const row = buildCourseRow(section);
-      courseList.appendChild(row);
+    // Every new row pushes this button down the page, so a click that adds a course
+    // looks like it did nothing and people click again. Show the new row, keep the
+    // button where the thumb or cursor is, and offer a faster way to add several.
+    const addRow = document.createElement('div');
+    addRow.className = 'flex flex-wrap items-center gap-2 mx-4 mb-3';
+    // Leave room under the button for a phone's browser toolbar when it is scrolled into view.
+    addRow.style.scrollMarginBottom = '5rem';
+    addCourseBtn.classList.remove('mx-4', 'mb-3');
+    const addManyBtn = document.createElement('button');
+    addManyBtn.type = 'button';
+    addManyBtn.className = 'btn btn-ghost btn-sm';
+    addManyBtn.style.cssText = addCourseBtn.style.cssText;
+    addManyBtn.setAttribute('aria-label', 'Add four more courses to this semester');
+    addManyBtn.textContent = '+4';
+    const courseCount = document.createElement('span');
+    courseCount.className = 'text-xs tabular';
+    courseCount.style.color = 'var(--color-mute)';
+    courseCount.setAttribute('role', 'status');
+    courseCount.setAttribute('aria-live', 'polite');
+    const updateCourseCount = () => {
+      const n = courseList.children.length;
+      courseCount.textContent = `${n} ${n === 1 ? 'course' : 'courses'}`;
+    };
+    // Rows come and go from several places (defaults, remove buttons, no-credits rebuilds).
+    new MutationObserver(updateCourseCount).observe(courseList, { childList: true });
+    const addCourses = (n) => {
+      for (let i = 0; i < n; i++) {
+        const row = buildCourseRow(section);
+        row.classList.add('fade-in');
+        courseList.appendChild(row);
+      }
       recalculate();
-    });
+      // Instant, not smooth: the page has smooth scrolling on, which would lag behind rapid clicks.
+      addRow.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    };
+    addCourseBtn.addEventListener('click', () => addCourses(1));
+    addManyBtn.addEventListener('click', () => addCourses(4));
+    addRow.appendChild(addCourseBtn);
+    addRow.appendChild(addManyBtn);
+    addRow.appendChild(courseCount);
 
     section.appendChild(header);
     section.appendChild(colHeaders);
     section.appendChild(courseList);
-    section.appendChild(addCourseBtn);
+    section.appendChild(addRow);
 
     // Add 4 default courses
     for (let i = 0; i < 4; i++) {

@@ -556,6 +556,7 @@ const exampleSimpleAverage = exampleTerms.reduce((sum, t) => sum + t.gpa, 0) / e
     overflow-wrap: anywhere;
   }
   .dark .cumulative-calculator .field-error { color: #fca5a5; }
+  .cumulative-calculator .is-stale { opacity: 0.5; transition: opacity 120ms ease; }
   .cumulative-calculator .correction-title {
     margin-block: 0.75rem 0.5rem;
     color: var(--color-ink);
@@ -754,7 +755,9 @@ const exampleSimpleAverage = exampleTerms.reduce((sum, t) => sum + t.gpa, 0) / e
     input.addEventListener('blur', () => {
       clearTimeout(validationTimers.get(input));
       revealedFields.add(input);
-      refreshFieldErrors();
+      // Re-check now that the box is no longer being retyped, so a result held
+      // during editing either updates or reports what is still missing.
+      recalculate();
     });
   }
 
@@ -975,7 +978,17 @@ const exampleSimpleAverage = exampleTerms.reduce((sum, t) => sum + t.gpa, 0) / e
     row.classList.add('fade-in');
 
     row.querySelectorAll<HTMLInputElement>('input[type="number"]').forEach(wireValidation);
-    row.querySelectorAll('select').forEach(el => el.addEventListener('change', recalculate));
+    // Picking a grade says "count this course". The credits box only shows a grey 3 as a
+    // hint, so people who skip it hit an error. Fill in the usual 3 once, unless they typed.
+    row.querySelectorAll('select').forEach(el => el.addEventListener('change', () => {
+      const credits = row.querySelector<HTMLInputElement>('input[type="number"]');
+      if (credits && el.value && GRADE_POINTS[el.value] != null && !hasEntry(credits) && !credits.dataset.touched) {
+        credits.value = '3';
+        credits.dataset.autofilled = 'true';
+      }
+      recalculate();
+    }));
+    row.querySelectorAll<HTMLInputElement>('input[type="number"]').forEach(el => el.addEventListener('input', () => { el.dataset.touched = 'true'; }));
 
     const removeBtn = row.querySelector(`[data-remove-course="${courseCounter}"]`);
     removeBtn?.addEventListener('click', () => {
@@ -1077,6 +1090,17 @@ const exampleSimpleAverage = exampleTerms.reduce((sum, t) => sum + t.gpa, 0) / e
         cumGPA = newCr > 0 ? Math.round((newQP / newCr) * 1000) / 1000 : null;
         totalCredits = newCr;
       }
+    }
+
+    // Someone who just cleared a box to retype it is not making a mistake. Keep the
+    // last result on screen, dimmed, instead of flashing a "Check 1 semester" banner
+    // for a second; blur runs this again and reports anything still missing.
+    const active = document.activeElement;
+    const retyping = fieldIssues.length > 0 && fieldIssues.every(issue => issue.input === active && !hasEntry(issue.input));
+    resultValues.classList.toggle('is-stale', retyping);
+    if (retyping) {
+      refreshFieldErrors();
+      return;
     }
 
     if (fieldIssues.length) {

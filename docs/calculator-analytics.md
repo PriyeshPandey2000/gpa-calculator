@@ -1,6 +1,6 @@
 # Calculator feedback and analytics
 
-Implemented for `/`, `/high-school-gpa-calculator/`, and `/cumulative-gpa-calculator/`.
+Implemented for `/`, `/high-school-gpa-calculator/`, `/cumulative-gpa-calculator/`, and `/what-gpa-is-all-as-and-one-b/` (the grade-mix calculator).
 The shared narrow-screen summary is shown below 1024 CSS pixels and links to the full result. It disappears when the full numeric result is visible. An invalid cumulative result instead links to the field requiring correction.
 
 ## Events
@@ -13,13 +13,17 @@ The shared narrow-screen summary is shown below 1024 CSS pixels and links to the
 | `calculator_validation_error` | A cumulative GPA/credits field remains invalid after the settling delay. Includes only `field_category`, `reason_code`, and excluded-row count. Repeated edits with the same reason do not repeat the event. |
 | `calculator_validation_resolved` | An invalid cumulative field becomes valid in the same mode. Includes correction duration. Deleting, clearing, resetting, switching modes, or excluding an invalid course does not count as correcting the field. |
 
-Common properties: `calculator_type` (`quick`, `high_school`, `cumulative`), `entry_mode`, `viewport_bucket`, `schema_version`, and a random `calculator_instance_id`. Updates/views also include `result_version` and `ms_since_start`. A new result version resets exposure eligibility; resetting the form does not reuse a previous version number.
+Common properties: `calculator_type` (`quick`, `high_school`, `cumulative`, `grade_mix`), `entry_mode`, `viewport_bucket`, `schema_version`, and a random `calculator_instance_id`. Updates/views also include `result_version` and `ms_since_start`. A new result version resets exposure eligibility; resetting the form does not reuse a previous version number.
 
 The state fingerprint remains in memory. Custom properties do not contain course/semester names, raw field values, exact GPA/credits, or serialized shared-result data. The explicit `$current_url` and `$referrer` properties strip query strings and fragments. Existing PostHog autocapture/replay configuration is unchanged.
 
 New custom events are sent only on `gpacalculatorfree.com` and `www.gpacalculatorfree.com`. In development, they are available through the local `calculator:analytics` DOM event; local/preview checks do not send these custom events to PostHog. Analytics failure does not block calculations.
 
 Uses the existing [PostHog JavaScript capture API](https://posthog.com/docs/references/posthog-js#capture).
+
+### Grade-mix calculator (`calculator_type=grade_mix`)
+
+This page has no summary bar because its result stays pinned on screen on phones, so the controller uses a never-attached stand-in and only the `full` surface is ever reported. Its class-count boxes and + / - buttons count as intent (they are the calculation); name-style text boxes elsewhere still do not. The Reset button is not intent and calls `reset()`, so putting the defaults back is not reported as a new result, and the next change gets a new `result_version`. `included_row_count` is the number of grade categories with at least one class (0 to 8); `excluded_row_count` is always 0; there are no validation events because the boxes cannot hold an invalid value. Class counts and the GPA are never sent.
 
 ## Validation funnels after deployment
 
@@ -42,6 +46,14 @@ No PostHog project settings, insights, dashboards, or other saved objects were c
 - Manual input/click checks confirmed compact/full summaries, focus movement, cumulative correction navigation, light/dark appearance, native blur behavior, credit steppers, equal-credit/percentage modes, and share-link handling.
 - Local event checks confirmed invalid → correction → complete → exposure, one-second compact/full exposure, duplicate suppression, reset suppression, partial-result classification, and stripped shared-link query data. No entered names appeared in custom properties.
 - Production build and whitespace validation passed. Browser resizing does not verify a physical phone's OS keyboard or native input zoom.
+
+## Grade-mix addition — December 12, 2026
+
+- Real-browser check (dev server, local `calculator:analytics` event): no events at idle load; first + click gave `calculator_started`, `calculator_result_updated` (v1, 452 ms), `calculator_result_viewed` (`full`, 1 s); typing a count gave v2 with no second `started`; Reset produced no event; the next change gave v3. Across all events the property keys were only IDs, URLs, counts, `validity`, `surface`, `viewport_bucket` and timings.
+- Phone width (390 px): `viewport_bucket=narrow`, result viewed as `full` while the calculator's own bottom edge was still below the fold.
+- Cumulative regression: started, updated (`complete`), viewed (`compact`) unchanged; clearing the GPA and leaving the field still sent `calculator_validation_error` (`gpa`/`missing`).
+- `node --test tools/tests/calculator-feedback.test.mjs`: 16 tests pass. The 6 new ones fail against the previous controller (5 fail, 1 control passes).
+- Not verified: production ingestion. Events only send from `gpacalculatorfree.com`, so check PostHog for `calculator_type=grade_mix` after deploy.
 
 ## Pre-PR code review
 
