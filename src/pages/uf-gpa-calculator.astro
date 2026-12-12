@@ -149,8 +149,8 @@ document.querySelectorAll('.faq-question').forEach(btn => {
 
 <script>
 (function(){
-  const GP={'A+':4.0,'A':4.0,'A-':3.7,'B+':3.3,'B':3.0,'B-':2.7,'C+':2.3,'C':2.0,'C-':1.7,'D+':1.3,'D':1.0,'D-':0.7,'F':0.0};
-  const GRADES=['A+','A','A-','B+','B','B-','C+','C','C-','D+','D','D-','F','P','W'];
+  const GP={'A':4.0,'A-':3.67,'B+':3.33,'B':3.0,'B-':2.67,'C+':2.33,'C':2.0,'C-':1.67,'D+':1.33,'D':1.0,'D-':0.67,'F':0.0};
+  const GRADES=['A','A-','B+','B','B-','C+','C','C-','D+','D','D-','F','P','W'];
   let count=0;
   const container=document.getElementById('courses-container');
   function gpaColor(g){if(g<2)return'var(--color-gpa-red)';if(g<3)return'var(--color-gpa-yellow)';if(g<3.5)return'var(--color-gpa-green)';return'var(--color-gpa-blue)';}
@@ -181,7 +181,7 @@ document.querySelectorAll('.faq-question').forEach(btn => {
     const meter=document.getElementById('gpa-meter');const prox=document.getElementById('proximity');
     if(tCr===0){if(res){res.textContent='—';res.style.color='var(--color-mute)';}if(lbl)lbl.textContent='Enter courses above';if(meter)meter.style.width='0%';if(prox)prox.textContent='';return;}
     const gpa=Math.round((tQP/tCr)*1000)/1000;const color=gpaColor(gpa);
-    if(res){res.textContent=gpa.toFixed(2);res.style.color=color;}
+    if(res){res.textContent=(Math.round(gpa*100+1e-9)/100).toFixed(2);res.style.color=color;}
     if(lbl){lbl.textContent=gpaLabel(gpa);lbl.style.color=color;}
     if(meter){meter.style.width=Math.min((gpa/4.0)*100,100)+'%';meter.style.background=color;}
     const thresholds=[{v:3.5,l:"Dean's List (3.5)"},{v:3.0,l:'Good Standing (3.0)'},{v:2.0,l:'Passing (2.0)'}];

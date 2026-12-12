@@ -139,6 +139,11 @@ const faqSchema = {
           <span id="weight-warning-text">Weights must sum to 100%. Current total: <strong id="weight-total">0</strong>%</span>
         </div>
 
+        <!-- Ungraded categories -->
+        <div id="graded-note" class="callout mt-4" style="display: none;" aria-live="polite">
+          <span id="graded-note-text"></span>
+        </div>
+
         <!-- Result -->
         <div id="current-result" class="result-panel mt-5" style="display: none;" aria-live="polite">
           <div class="flex items-start justify-between gap-4 flex-wrap mb-4">
@@ -478,6 +483,8 @@ const faqSchema = {
   const addBtn        = document.getElementById('add-category-btn')     as HTMLButtonElement;
   const weightWarning = document.getElementById('weight-warning')       as HTMLElement;
   const weightTotal   = document.getElementById('weight-total')         as HTMLElement;
+  const gradedNote    = document.getElementById('graded-note')          as HTMLElement;
+  const gradedNoteText = document.getElementById('graded-note-text')    as HTMLElement;
   const currentResult = document.getElementById('current-result')       as HTMLElement;
   const currentEmpty  = document.getElementById('current-empty')        as HTMLElement;
   const currentPct    = document.getElementById('current-pct')          as HTMLElement;
@@ -488,14 +495,18 @@ const faqSchema = {
 
   let catCount = 0;
 
+  function escapeHtml(v: string) {
+    return v.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string));
+  }
+
   const DEFAULT_CATEGORIES = [
     { name: 'Homework',  weight: 20, score: 88, outOf: 100 },
     { name: 'Quizzes',   weight: 20, score: 75, outOf: 100 },
     { name: 'Midterm',   weight: 25, score: 82, outOf: 100 },
-    { name: 'Final',     weight: 35, score: 0,  outOf: 100 },
+    { name: 'Final',     weight: 35, score: null, outOf: 100 },
   ];
 
-  function buildCategoryRow(defaults?: { name: string; weight: number; score: number; outOf: number }) {
+  function buildCategoryRow(defaults?: { name: string; weight: number; score: number | null; outOf: number }) {
     catCount++;
     const idx = catCount;
     const row = document.createElement('div');
@@ -535,7 +546,7 @@ const faqSchema = {
     scoreInput.min = '0';
     scoreInput.max = '9999';
     scoreInput.step = '0.1';
-    scoreInput.value = defaults !== undefined ? String(defaults.score) : '';
+    scoreInput.value = defaults !== undefined && defaults.score !== null ? String(defaults.score) : '';
     scoreInput.setAttribute('aria-label', 'Score earned');
     scoreInput.addEventListener('input', recalculateCurrent);
 
@@ -580,9 +591,11 @@ const faqSchema = {
 
   function recalculateCurrent() {
     const rows = container.querySelectorAll('.course-row');
-    let totalWeight = 0;
+    let totalWeight = 0;   // every category with a weight, graded or not
+    let gradedWeight = 0;  // categories that also have a score
     let weightedScore = 0;
     const breakdown: { name: string; weight: number; pct: number; contribution: number }[] = [];
+    const ungraded: string[] = [];
 
     rows.forEach(row => {
       const inputs = row.querySelectorAll('input');
@@ -591,11 +604,14 @@ const faqSchema = {
       const score   = parseFloat((inputs[2] as HTMLInputElement).value);
       const outOf   = parseFloat((inputs[3] as HTMLInputElement).value) || 100;
 
-      if (isNaN(weight) || isNaN(score)) return;
+      if (isNaN(weight)) return;
+      totalWeight += weight;
+      // A blank score means "not graded yet", not zero. Skip it instead of failing the student.
+      if (isNaN(score)) { ungraded.push(name); return; }
 
       const pct = (score / outOf) * 100;
       const contribution = (pct * weight) / 100;
-      totalWeight += weight;
+      gradedWeight += weight;
       weightedScore += contribution;
       breakdown.push({ name, weight, pct, contribution });
     });
@@ -604,15 +620,23 @@ const faqSchema = {
     const weightOk = Math.abs(totalWeight - 100) < 0.01;
     if (weightTotal) weightTotal.textContent = totalWeight.toFixed(1);
     if (weightWarning) weightWarning.style.display = (totalWeight > 0 && !weightOk) ? 'flex' : 'none';
+    if (gradedNote && gradedNoteText) {
+      const show = weightOk && breakdown.length > 0 && ungraded.length > 0;
+      gradedNote.style.display = show ? 'flex' : 'none';
+      if (show) {
+        const pctDone = Math.round(gradedWeight * 10) / 10;
+        gradedNoteText.textContent = `This is your grade on the ${pctDone}% graded so far. ${ungraded.join(', ')} ${ungraded.length > 1 ? 'are' : 'is'} not counted until you enter a score. Use the Final Exam Needed tab to plan what you need.`;
+      }
+    }
 
-    if (breakdown.length === 0 || totalWeight === 0) {
+    if (breakdown.length === 0 || gradedWeight === 0) {
       if (currentResult) currentResult.style.display = 'none';
       if (currentEmpty)  currentEmpty.style.display  = 'block';
       return;
     }
 
     // Normalize to 100% if weights don't add up
-    const grade = weightOk ? weightedScore : (weightedScore / totalWeight) * 100;
+    const grade = (weightedScore / gradedWeight) * 100;
     const letter   = pctToLetter(grade);
     const standing = pctToStanding(grade);
     const color    = gradeColor(grade);
@@ -636,7 +660,7 @@ const faqSchema = {
         const tr = document.createElement('tr');
         tr.style.background = i % 2 !== 0 ? 'var(--color-brand-bg)' : '';
         tr.innerHTML = `
-          <td class="px-3 py-2 font-medium text-sm" style="color:var(--color-ink);border-bottom:1px solid var(--color-brand-soft);">${row.name}</td>
+          <td class="px-3 py-2 font-medium text-sm" style="color:var(--color-ink);border-bottom:1px solid var(--color-brand-soft);">${escapeHtml(row.name)}</td>
           <td class="px-3 py-2 text-center tabular text-sm" style="color:var(--color-body);border-bottom:1px solid var(--color-brand-soft);">${row.weight}%</td>
           <td class="px-3 py-2 text-center tabular text-sm" style="color:var(--color-body);border-bottom:1px solid var(--color-brand-soft);">${row.pct.toFixed(1)}%</td>
           <td class="px-3 py-2 text-center tabular text-sm font-semibold" style="color:var(--color-brand);border-bottom:1px solid var(--color-brand-soft);">+${row.contribution.toFixed(2)}%</td>

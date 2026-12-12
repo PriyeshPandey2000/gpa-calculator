@@ -28,7 +28,7 @@ const faqSchema = {
     {
       "@type": "Question",
       "name": "Does Rutgers use a 4.0 GPA scale?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Rutgers University uses the standard 4.0 GPA scale with plus/minus grading. A=4.0, A-=3.7, B+=3.3, B=3.0, and so on down to F=0. This scale is used across all Rutgers campuses — New Brunswick, Newark, and Camden." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Rutgers University uses a 4.0 GPA scale with no minus grades: A=4.0, B+=3.5, B=3.0, C+=2.5, C=2.0, D=1.0, F=0. This scale is used across all Rutgers campuses — New Brunswick, Newark, and Camden." }
     }
   ]
 };
@@ -123,7 +123,7 @@ const faqSchema = {
       </div>
       <div class="faq-item">
         <button class="faq-question" type="button" aria-expanded="false">Does Rutgers use a 4.0 GPA scale?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div class="faq-answer">Yes. Rutgers University uses the standard 4.0 GPA scale with plus/minus grading. A=4.0, A-=3.7, B+=3.3, B=3.0, and so on down to F=0. This scale is used across all Rutgers campuses — New Brunswick, Newark, and Camden.</div>
+        <div class="faq-answer">Yes. Rutgers University uses a 4.0 GPA scale with no minus grades: A=4.0, B+=3.5, B=3.0, C+=2.5, C=2.0, D=1.0, F=0. This scale is used across all Rutgers campuses — New Brunswick, Newark, and Camden.</div>
       </div>
     </div>
   </section>
@@ -142,8 +142,8 @@ document.querySelectorAll('.faq-question').forEach(btn => {
 
 <script>
 (function(){
-  var GP={'A+':4.0,'A':4.0,'A-':3.7,'B+':3.3,'B':3.0,'B-':2.7,'C+':2.3,'C':2.0,'C-':1.7,'D+':1.3,'D':1.0,'D-':0.7,'F':0.0};
-  var GRADES=['A+','A','A-','B+','B','B-','C+','C','C-','D+','D','D-','F','P','W'];
+  var GP={'A':4.0,'B+':3.5,'B':3.0,'C+':2.5,'C':2.0,'D':1.0,'F':0.0};
+  var GRADES=['A','B+','B','C+','C','D','F','P','W'];
   var count=0;
   var container=document.getElementById('courses-container');
   function gpaColor(g){return g<2?'var(--color-gpa-red)':g<3?'var(--color-gpa-yellow)':g<3.5?'var(--color-gpa-green)':'var(--color-gpa-blue)';}
@@ -174,7 +174,7 @@ document.querySelectorAll('.faq-question').forEach(btn => {
     var meter=document.getElementById('gpa-meter');var prox=document.getElementById('proximity');
     if(tCr===0){if(res){res.textContent='\u2014';res.style.color='var(--color-mute)';}if(lbl)lbl.textContent='Enter courses above';if(meter)meter.style.width='0%';if(prox)prox.textContent='';return;}
     var gpa=Math.round((tQP/tCr)*1000)/1000;var color=gpaColor(gpa);
-    if(res){res.textContent=gpa.toFixed(2);res.style.color=color;}
+    if(res){res.textContent=(Math.round(gpa*100+1e-9)/100).toFixed(2);res.style.color=color;}
     if(lbl){lbl.textContent=gpaLabel(gpa);lbl.style.color=color;}
     if(meter){meter.style.width=Math.min((gpa/4.0)*100,100)+'%';meter.style.background=color;}
     var thresholds=[{v:3.5,l:"Dean's List (3.5)"},{v:3.0,l:'Good Standing (3.0)'},{v:2.0,l:'Passing (2.0)'}];
