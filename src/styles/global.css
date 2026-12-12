@@ -125,8 +125,9 @@ a:hover { text-decoration: underline; }
 .prose table tr:last-child td { border-bottom: none; }
 /* Wide tables scroll inside themselves on phones instead of making the whole page scroll sideways. */
 @media (max-width: 639px) {
+  /* min-width: 0 lets a grid column shrink to the screen instead of growing to its widest table. */
+  .prose { min-width: 0; }
   .prose table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .prose table th, .prose table td { white-space: nowrap; }
 }
 
 /* ============================================================
@@ -584,3 +585,27 @@ label {
   h1, h2, h3 { color: #000 !important; }
   p { color: #333 !important; }
 }
+
+/* ============================================================
+   Phones: keep fields from zooming the page, make taps easy
+   ============================================================ */
+/* iOS Safari zooms the whole page when a field under 16px gets focus, which shifts the
+   layout under the person's thumb. Several rows set 14px inline, hence !important. */
+@media (max-width: 767px) {
+  .input,
+  select.input,
+  input.input,
+  .course-row input,
+  .course-row select,
+  input[aria-label="Semester name"] { font-size: 16px !important; }
+  .input, select.input { min-height: 44px; }
+  .tab-btn { min-height: 44px; }
+}
+
+/* The semester title in the high-school calculator is an editable field that looks like
+   plain text. A dashed underline says "you can change this" and a taller box is easy to tap. */
+input[aria-label="Semester name"] {
+  border-bottom: 1px dashed var(--color-hairline-strong);
+  min-height: 44px;
+}
+input[aria-label="Semester name"]:focus { border-bottom-color: var(--color-brand); }

@@ -273,3 +273,8 @@ body { background: #f6f7fb; }
   .whatif-hero, .dark .whatif-hero { padding-block: 20px 16px; }
   .whatif-hero p.text-lg { font-size: 15px; line-height: 1.6; margin-bottom: 0; }
 }
+
+/* Phones: this file sets .btn-sm to 32px above, so the tap-size rule has to live here to win. */
+@media (max-width: 767px) {
+  .btn-sm { min-height: 44px; }
+}
