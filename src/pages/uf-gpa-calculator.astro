@@ -125,7 +125,7 @@ const faqSchema = {
     <p>The catalog says a GPA is shown to the hundredths place and is not rounded up. Its example is 3.248, which is 3.24. This calculator follows that rule. The worked example below lands on 3.45 even though ordinary rounding would give 3.46.</p>
 
     <h2>A worked example</h2>
-    <p>Calculus (4 credits, A-), English (3 credits, A), Chemistry (3 credits, B) and a one-credit lab (C+). Quality points are 14.68 + 12 + 9 + 2.33 = 38.01, over 11 credits, which is 3.4554. UF shows <strong>3.45</strong>. A calculator that rounds would say 3.46, and when you are watching a cutoff that one hundredth can matter.</p>
+    <p>Calculus (4 credits, A-), English (3 credits, A), Chemistry (3 credits, B) and a one-credit lab (C+). Quality points are 14.68 + 12 + 9 + 2.33 = 38.01, over 11 credits, which is 3.45545. UF shows <strong>3.45</strong>. A calculator that rounds would say 3.46, and when you are watching a cutoff that one hundredth can matter.</p>
 
     <h2>Repeating a course counts both times</h2>
     <p>Unlike many schools, UF does not replace the old grade. A repeated course is counted in your UF GPA as many times as a grade for it is recorded, although you earn the credits only once. UF also does not let you repeat a course in which you already earned a C or higher unless your college approves a petition. If you have retaken something, enter both attempts.</p>
@@ -190,12 +190,12 @@ document.querySelectorAll('.faq-question').forEach(btn => {
 
 <script>
 (function(){
-  const GP={'A':4.0,'A-':3.67,'B+':3.33,'B':3.0,'B-':2.67,'C+':2.33,'C':2.0,'C-':1.67,'D+':1.33,'D':1.0,'D-':0.67,'F':0.0};
-  const GRADES=['A','A-','B+','B','B-','C+','C','C-','D+','D','D-','F','P','W'];
+  const GP={'A':4.0,'A-':3.67,'B+':3.33,'B':3.0,'B-':2.67,'C+':2.33,'C':2.0,'C-':1.67,'D+':1.33,'D':1.0,'D-':0.67,'E':0.0,'WF':0.0};
+  const GRADES=['A','A-','B+','B','B-','C+','C','C-','D+','D','D-','E','WF','P','W'];
   let count=0;
   const container=document.getElementById('courses-container');
   function gpaColor(g){if(g<2)return'var(--color-gpa-red)';if(g<3)return'var(--color-gpa-yellow)';if(g<3.5)return'var(--color-gpa-green)';return'var(--color-gpa-blue)';}
-    function gpaLabel(g){if(g>=3.5)return"Dean's List range";if(g>=2.0)return'Above 2.0';return'Below 2.0 — probation range';}
+    function gpaLabel(g){if(g>=3.75)return"Meets every college's Dean's List GPA";if(g>=3.2)return"Meets some colleges' Dean's List GPA";if(g>=2.0)return'Above 2.0';return'Below 2.0 \u2014 probation range';}
   function buildRow(){
     count++;
     const row=document.createElement('div');row.className='course-row';row.style.gridTemplateColumns='2fr 1fr 1fr auto';
@@ -221,12 +221,12 @@ document.querySelectorAll('.faq-question').forEach(btn => {
     const res=document.getElementById('gpa-result');const lbl=document.getElementById('gpa-label');
     const meter=document.getElementById('gpa-meter');const prox=document.getElementById('proximity');
     if(tCr===0){if(res){res.textContent='—';res.style.color='var(--color-mute)';}if(lbl)lbl.textContent='Enter courses above';if(meter)meter.style.width='0%';if(prox)prox.textContent='';return;}
-    const gpa=Math.round((tQP/tCr)*1000000)/1000000;const color=gpaColor(gpa);
+    const gpa=Math.round((tQP/tCr)*1000000)/1000000;const shown=Math.floor(gpa*100+1e-9)/100;const color=gpaColor(shown);
     if(res){res.textContent=(Math.floor(gpa*100+1e-9)/100).toFixed(2);res.style.color=color;}
-    if(lbl){lbl.textContent=gpaLabel(gpa);lbl.style.color=color;}
+    if(lbl){lbl.textContent=gpaLabel(shown);lbl.style.color=color;}
     if(meter){meter.style.width=Math.min((gpa/4.0)*100,100)+'%';meter.style.background=color;}
-    const thresholds=[{v:3.5,l:"Dean's List range (3.5)"},{v:2.0,l:'the 2.0 minimum'}];
-    let proxMsg='';for(const t of thresholds){if(gpa<t.v){const d=(t.v-gpa).toFixed(2);if(parseFloat(d)<=0.3){proxMsg=`${d} away from ${t.l}`;break;}}}
+    const thresholds=[{v:3.75,l:"the top Dean's List GPA (3.75)"},{v:2.0,l:'the 2.0 minimum'}];
+    let proxMsg='';for(const t of thresholds){if(shown<t.v){const d=(t.v-shown).toFixed(2);if(parseFloat(d)<=0.3){proxMsg=`${d} away from ${t.l}`;break;}}}
     if(prox)prox.textContent=proxMsg;
   }
   document.getElementById('add-btn')?.addEventListener('click',add);

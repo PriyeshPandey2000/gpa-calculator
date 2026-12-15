@@ -206,13 +206,13 @@ document.querySelectorAll('.faq-question').forEach(btn => {
     var res=document.getElementById('gpa-result');var lbl=document.getElementById('gpa-label');
     var meter=document.getElementById('gpa-meter');var prox=document.getElementById('proximity');
     if(tCr===0){if(res){res.textContent='\u2014';res.style.color='var(--color-mute)';}if(lbl)lbl.textContent='Enter courses above';if(meter)meter.style.width='0%';if(prox)prox.textContent='';return;}
-    var gpa=Math.round((tQP/tCr)*1000000)/1000000;var color=gpaColor(gpa);
+    var gpa=Math.round((tQP/tCr)*1000000)/1000000;var shown=Math.round(gpa*100+1e-9)/100;var color=gpaColor(shown);
     if(res){res.textContent=(Math.round(gpa*100+1e-9)/100).toFixed(2);res.style.color=color;}
-    if(lbl){lbl.textContent=gpaLabel(gpa);lbl.style.color=color;}
+    if(lbl){lbl.textContent=gpaLabel(shown);lbl.style.color=color;}
     if(meter){meter.style.width=Math.min((gpa/4.0)*100,100)+'%';meter.style.background=color;}
     var thresholds=[{v:3.5,l:"Dean's List level (3.5)"},{v:2.0,l:'the 2.0 line'}];
     var proxMsg='';
-    for(var i=0;i<thresholds.length;i++){var t=thresholds[i];if(gpa<t.v){var d=(t.v-gpa).toFixed(2);if(parseFloat(d)<=0.3){proxMsg=d+' away from '+t.l;break;}}}
+    for(var i=0;i<thresholds.length;i++){var t=thresholds[i];if(shown<t.v){var d=(t.v-shown).toFixed(2);if(parseFloat(d)<=0.3){proxMsg=d+' away from '+t.l;break;}}}
     if(prox)prox.textContent=proxMsg;
   }
   var addBtn=document.getElementById('add-btn');if(addBtn)addBtn.addEventListener('click',add);
