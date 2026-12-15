@@ -741,7 +741,8 @@ const exampleSimpleAverage = exampleTerms.reduce((sum, t) => sum + t.gpa, 0) / e
     input.setAttribute('aria-describedby', [input.getAttribute('aria-describedby'), error.id].filter(Boolean).join(' '));
     // Someone who just cleared a field is about to type a new number; telling
     // them it is empty mid-edit is noise. Wait for blur or the first digit.
-    const midEdit = () => document.activeElement === input && !hasEntry(input);
+    // A half-typed number such as "3." counts as mid-edit too: wait for the next digit or blur.
+    const midEdit = () => document.activeElement === input && (!hasEntry(input) || input.validity.badInput);
     input.addEventListener('input', () => {
       clearTimeout(validationTimers.get(input));
       if (midEdit()) revealedFields.delete(input);
@@ -756,8 +757,10 @@ const exampleSimpleAverage = exampleTerms.reduce((sum, t) => sum + t.gpa, 0) / e
       clearTimeout(validationTimers.get(input));
       revealedFields.add(input);
       // Re-check now that the box is no longer being retyped, so a result held
-      // during editing either updates or reports what is still missing.
-      recalculate();
+      // during editing either updates or reports what is still missing. Wait a
+      // tick: while blur runs, focus has not reached the next box yet, so tabbing
+      // from GPA into an empty credits box would look like a finished row.
+      setTimeout(recalculate, 0);
     });
   }
 
@@ -1096,9 +1099,21 @@ const exampleSimpleAverage = exampleTerms.reduce((sum, t) => sum + t.gpa, 0) / e
     // last result on screen, dimmed, instead of flashing a "Check 1 semester" banner
     // for a second; blur runs this again and reports anything still missing.
     const active = document.activeElement;
-    const retyping = fieldIssues.length > 0 && fieldIssues.every(issue => issue.input === active && !hasEntry(issue.input));
+    // Only a number box counts as "still filling in this row". Tabbing onto Remove, a
+    // grade select or Add Course means the row was left unfinished and should be flagged.
+    const activeGroup = active instanceof HTMLInputElement && active.type === 'number'
+      ? active === prevGPAInput || active === prevCrInput ? 'previous' : active.closest('.course-row')?.id || ''
+      : '';
+    // Still filling in: every gap is an empty box, in the box being typed in or elsewhere in its row.
+    const retyping = fieldIssues.length > 0 && fieldIssues.every(issue => issue.input === active
+      ? !hasEntry(issue.input) || issue.input.validity.badInput
+      : !hasEntry(issue.input) && activeGroup !== '' && issue.group === activeGroup);
     resultValues.classList.toggle('is-stale', retyping);
     if (retyping) {
+      // Put the last result back if a banner from an earlier keystroke is still up.
+      resultValues.hidden = false;
+      resultStats.hidden = false;
+      resultCorrection.hidden = true;
       refreshFieldErrors();
       return;
     }
