@@ -10,35 +10,50 @@ const faqSchema = {
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "What GPA do you need for Dean's List at UF?",
-      "acceptedAnswer": { "@type": "Answer", "text": "To qualify for Dean's List at the University of Florida, you need at least a 3.5 GPA with 12 or more graded credit hours completed in the semester. The Dean's List is awarded each semester, not cumulatively." }
+      "name": "Does UF have an A+ or round A- up to 3.7?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The top grade is an A worth 4.0, and an A- is worth 3.67, not 3.7. The other values are B+ 3.33, B 3.0, B- 2.67, C+ 2.33, C 2.0, C- 1.67, D+ 1.33, D 1.0, D- 0.67 and E 0."
+      }
     },
     {
       "@type": "Question",
-      "name": "What is UF's academic probation GPA?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Any UF student whose cumulative GPA falls below 2.0 is placed on academic probation. Students on probation must raise their cumulative GPA to 2.0 or above by the end of the following semester or face academic suspension." }
+      "name": "Does UF round my GPA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not upward. UF shows the GPA to the hundredths place and cuts off the rest, so 3.248 is 3.24 and 3.495 is 3.49. This calculator does the same."
+      }
     },
     {
       "@type": "Question",
-      "name": "What GPA do you need to graduate from UF?",
-      "acceptedAnswer": { "@type": "Answer", "text": "A minimum cumulative GPA of 2.0 is required to earn any undergraduate degree from the University of Florida. Some majors and colleges at UF require a higher minimum GPA — check your specific program requirements." }
+      "name": "If I retake a course, does the old grade go away?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Every recorded attempt counts in your UF GPA, although the credits are earned once. You also cannot repeat a course you passed with a C or higher unless your college approves a petition."
+      }
     },
     {
       "@type": "Question",
-      "name": "Does UF have a grade forgiveness policy?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes. UF allows students to retake up to three courses under grade forgiveness. Only the better grade counts toward your GPA, though both grades remain on your transcript. This policy can significantly improve your cumulative GPA if you retake courses where you earned a D or F." }
+      "name": "What GPA do I need for the UF Dean's List?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on your college. Among the colleges UF lists, the requirement runs from 3.20 in Engineering to 3.75 in Education, Journalism and Communications, and Liberal Arts and Sciences, usually with 12 or 15 graded credits."
+      }
     },
     {
       "@type": "Question",
-      "name": "What GPA do you need to get into UF as a freshman?",
-      "acceptedAnswer": { "@type": "Answer", "text": "The middle 50% of admitted UF freshmen have a weighted high school GPA between 4.4 and 4.6. UF is highly selective — a strong GPA combined with rigorous coursework (AP/IB) is important. Check UF's admissions website for the most current statistics." }
+      "name": "What GPA do I need to graduate from UF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At least a 2.0 UF GPA. A cumulative UF GPA below 2.0 can put you on probation, and individual colleges and majors can ask for more."
+      }
     }
   ]
 };
 ---
 <Layout
   title="UF GPA Calculator: University of Florida GPA Calculator (Free)"
-  description="Calculate your University of Florida GPA instantly. Free UF GPA calculator using the standard 4.0 scale. Works for all UF colleges and degree programs."
+  description="UF GPA calculator using UF's own values (A- is 3.67, there is no A+) and UF's no-rounding rule, so a 3.455 shows as 3.45."
   canonical={`/${slug}`}
   schema={faqSchema}
 >
@@ -46,7 +61,7 @@ const faqSchema = {
     <div class="max-w-6xl mx-auto px-4">
       <nav class="breadcrumb mb-4"><a href="/">Home</a><span class="sep">/</span><span>UF GPA Calculator</span></nav>
       <h1 class="mb-3">University of Florida GPA Calculator</h1>
-      <p class="text-lg mb-4" style="color:var(--color-body);max-width:580px">Calculate your UF GPA instantly using the standard 4.0 scale. Enter your courses, grades, and credit hours for semester and cumulative GPA.</p>
+      <p class="text-lg mb-4" style="color:var(--color-body);max-width:580px">Uses UF's plus/minus values and UF's rule that a GPA is cut off, not rounded up. Enter your courses, grades and credits for your semester or cumulative GPA.</p>
       <div class="flex flex-wrap gap-2">
         <span class="badge badge-blue">University of Florida</span>
         <span class="badge badge-green">4.0 Scale</span>
@@ -57,7 +72,7 @@ const faqSchema = {
 
   <section class="max-w-3xl mx-auto px-4 py-6">
     <div class="callout callout-blue mb-6">
-      <span>UF uses the standard 4.0 GPA scale. A=4.0, B=3.0, C=2.0, D=1.0, F=0. Plus/minus grades are used. Minimum 2.0 GPA required to remain in good academic standing.</span>
+      <span>UF uses plus/minus grades with its own values (A- is 3.67, B+ is 3.33) and cuts the GPA off at two decimals instead of rounding it. You need a 2.0 UF GPA to graduate.</span>
     </div>
   </section>
 
@@ -89,11 +104,11 @@ const faqSchema = {
           <div class="gpa-meter-container mb-3"><div id="gpa-meter" class="gpa-meter-fill" style="width:0%"></div></div>
           <div id="proximity" class="text-xs" style="color:var(--color-brand);min-height:16px"></div>
           <div class="mt-4 pt-4 text-xs" style="border-top:1px solid var(--color-brand-soft);color:var(--color-body);text-align:left">
-            <p class="font-semibold mb-2" style="color:var(--color-ink)">UF Academic Standing</p>
+            <p class="font-semibold mb-2" style="color:var(--color-ink)">UF benchmarks</p>
             <div class="space-y-1">
-              <div class="flex justify-between"><span>Good Standing</span><span class="tabular font-medium">2.0+</span></div>
-              <div class="flex justify-between"><span>Dean's List</span><span class="tabular font-medium">3.5+</span></div>
-              <div class="flex justify-between"><span>Summa Cum Laude</span><span class="tabular font-medium">3.9+</span></div>
+              <div class="flex justify-between"><span>Minimum to graduate</span><span class="tabular font-medium">2.0</span></div>
+              <div class="flex justify-between"><span>Dean's List (by college)</span><span class="tabular font-medium">3.2 to 3.75</span></div>
+              <div class="flex justify-between"><span>President's Honor Roll</span><span class="tabular font-medium">4.0</span></div>
             </div>
           </div>
         </div>
@@ -102,35 +117,61 @@ const faqSchema = {
   </section>
 
   <section class="max-w-3xl mx-auto px-4 py-6 prose pb-8">
-    <h2>University of Florida GPA Information</h2>
-    <p>The University of Florida (UF) uses the standard 4.0 GPA scale. All letter grades A through F are used, including plus and minus grades. UF requires a minimum cumulative GPA of 2.0 to maintain good academic standing. Students who fall below 2.0 may be placed on academic probation.</p>
-    <p>UF's plus/minus grading system: A=4.0, A-=3.67, B+=3.33, B=3.0, B-=2.67, C+=2.33, C=2.0, C-=1.67, D+=1.33, D=1.0, D-=0.67, F=0. Note: UF uses 3.67 for A- (not 3.7), so results may vary slightly from standard calculations.</p>
-    <p>For honors at graduation: Cum Laude typically requires 3.5+, Magna Cum Laude 3.7+, and Summa Cum Laude 3.9+. Check with UF's registrar for current requirements as policies may change.</p>
-    <p>Use our <a href="/cumulative-gpa-calculator/">Cumulative GPA Calculator</a> to track your GPA across all semesters, or the <a href="/what-if-gpa-calculator/">What If GPA Calculator</a> to simulate how future grades will affect your UF GPA.</p>
+    <h2>How UF calculates your GPA</h2>
+    <p>UF uses a plus/minus scale with values that are not the round numbers you may expect: A is 4.0, A- is 3.67, B+ is 3.33, B is 3.0, B- is 2.67, C+ is 2.33, C is 2.0, C- is 1.67, D+ is 1.33, D is 1.0, D- is 0.67, and E (failure) is 0. There is no A+, so 4.0 is the ceiling. A WF also counts as zero, and grades of S/U are not part of the GPA.</p>
+    <p>Only work done at UF counts. Grades from other institutions are never averaged with your UF grades.</p>
+
+    <h2>UF does not round up</h2>
+    <p>The catalog says a GPA is shown to the hundredths place and is not rounded up. Its example is 3.248, which is 3.24. This calculator follows that rule. The worked example below lands on 3.45 even though ordinary rounding would give 3.46.</p>
+
+    <h2>A worked example</h2>
+    <p>Calculus (4 credits, A-), English (3 credits, A), Chemistry (3 credits, B) and a one-credit lab (C+). Quality points are 14.68 + 12 + 9 + 2.33 = 38.01, over 11 credits, which is 3.4554. UF shows <strong>3.45</strong>. A calculator that rounds would say 3.46, and when you are watching a cutoff that one hundredth can matter.</p>
+
+    <h2>Repeating a course counts both times</h2>
+    <p>Unlike many schools, UF does not replace the old grade. A repeated course is counted in your UF GPA as many times as a grade for it is recorded, although you earn the credits only once. UF also does not let you repeat a course in which you already earned a C or higher unless your college approves a petition. If you have retaken something, enter both attempts.</p>
+
+    <h2>Dean's List depends on your college</h2>
+    <p>There is no single UF-wide Dean's List. Each college sets its own bar, and among the colleges UF lists it runs from 3.20 in Engineering (with at least 14 credits and no S/U) to 3.75 in Education, Journalism and Communications, and Liberal Arts and Sciences. Most also ask for 12 or 15 graded credits. The President's Honor Roll is separate: a 4.0 on at least 15 graded credits in a fall or spring semester.</p>
+
+    <h2>Graduation honors vary by program</h2>
+    <p>Many majors use an upper-division GPA, counted from the semester after you reach 60 credits, with cutoffs of 3.5 for cum laude, 3.75 for magna and 3.9 for summa. Some also require a thesis or creative project, and some programs set their own numbers (accounting, for example, uses 3.2, 3.6 and 3.8). Your department's page has the exact rule.</p>
+
+    <h2>Probation and dismissal</h2>
+    <p>You need at least a 2.0 UF GPA to graduate. A cumulative UF GPA below 2.0 can put you on academic probation, and probation lasts until it reaches 2.0. Dismissal is separate and depends on how many credits you have: UF publishes a table, and at 15 UF credits, for instance, a GPA of 1.00 or lower triggers it. A dismissed student has to apply for readmission.</p>
+
+    <h2>Where these numbers come from</h2>
+    <p>Checked against the school's own published pages in December 2026. Policies change, so treat your school's current catalog and registrar as the final word.</p>
+    <ul><li><a href="https://catalog.ufl.edu/UGRD/academic-regulations/grades-grading-policies/" target="_blank" rel="noopener noreferrer">UF catalog: Grades and grading policies</a></li><li><a href="https://catalog.ufl.edu/UGRD/academic-regulations/academic-progress-policies/" target="_blank" rel="noopener noreferrer">UF catalog: Academic progress policies</a></li><li><a href="https://catalog.ufl.edu/UGRD/academic-advising/academic-honors/" target="_blank" rel="noopener noreferrer">UF catalog: Academic honors</a></li></ul>
+    <div class="not-prose flex flex-wrap gap-2 mt-4">
+      <a href="/college-gpa-calculator/" class="btn btn-secondary btn-sm">College GPA Calculator</a>
+      <a href="/cumulative-gpa-calculator/" class="btn btn-secondary btn-sm">Cumulative GPA</a>
+      <a href="/what-if-gpa-calculator/" class="btn btn-secondary btn-sm">What If GPA</a>
+      <a href="/gpa-scale/" class="btn btn-secondary btn-sm">GPA Scale Chart</a>
+    </div>
   </section>
 
   <section class="max-w-3xl mx-auto px-4 pb-12" aria-labelledby="faq-uf">
-    <h2 id="faq-uf" class="mb-6 text-xl font-semibold" style="color:var(--color-ink)">UF GPA — Frequently Asked Questions</h2>
+    <h2 id="faq-uf" class="mb-6 text-xl font-semibold" style="color:var(--color-ink)">UF GPA: common questions</h2>
     <div>
       <div class="faq-item open">
-        <button class="faq-question" type="button" aria-expanded="true">What GPA do you need for Dean's List at UF?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div class="faq-answer">To qualify for Dean's List at the University of Florida, you need at least a 3.5 GPA with 12 or more graded credit hours completed in the semester. The Dean's List is awarded each semester, not cumulatively.</div>
+        <button class="faq-question" type="button" aria-expanded="true">Does UF have an A+ or round A- up to 3.7?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-answer">No. The top grade is an A worth 4.0, and an A- is worth 3.67, not 3.7. The other values are B+ 3.33, B 3.0, B- 2.67, C+ 2.33, C 2.0, C- 1.67, D+ 1.33, D 1.0, D- 0.67 and E 0.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-question" type="button" aria-expanded="false">What is UF's academic probation GPA?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div class="faq-answer">Any UF student whose cumulative GPA falls below 2.0 is placed on academic probation. Students on probation must raise their cumulative GPA to 2.0 or above by the end of the following semester or face academic suspension.</div>
+        <button class="faq-question" type="button" aria-expanded="false">Does UF round my GPA?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-answer">Not upward. UF shows the GPA to the hundredths place and cuts off the rest, so 3.248 is 3.24 and 3.495 is 3.49. This calculator does the same.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-question" type="button" aria-expanded="false">What GPA do you need to graduate from UF?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div class="faq-answer">A minimum cumulative GPA of 2.0 is required to earn any undergraduate degree from the University of Florida. Some majors and colleges at UF require a higher minimum GPA — check your specific program requirements.</div>
+        <button class="faq-question" type="button" aria-expanded="false">If I retake a course, does the old grade go away?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-answer">No. Every recorded attempt counts in your UF GPA, although the credits are earned once. You also cannot repeat a course you passed with a C or higher unless your college approves a petition.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-question" type="button" aria-expanded="false">Does UF have a grade forgiveness policy?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div class="faq-answer">Yes. UF allows students to retake up to three courses under grade forgiveness. Only the better grade counts toward your GPA, though both grades remain on your transcript. This can significantly improve your cumulative GPA if you retake courses where you earned a D or F.</div>
+        <button class="faq-question" type="button" aria-expanded="false">What GPA do I need for the UF Dean's List?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-answer">It depends on your college. Among the colleges UF lists, the requirement runs from 3.20 in Engineering to 3.75 in Education, Journalism and Communications, and Liberal Arts and Sciences, usually with 12 or 15 graded credits.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-question" type="button" aria-expanded="false">What GPA do you need to get into UF as a freshman?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div class="faq-answer">The middle 50% of admitted UF freshmen have a weighted high school GPA between 4.4 and 4.6. UF is highly selective — a strong GPA combined with rigorous coursework (AP/IB) is important. Check UF's admissions website for the most current statistics.</div>
+        <button class="faq-question" type="button" aria-expanded="false">What GPA do I need to graduate from UF?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-answer">At least a 2.0 UF GPA. A cumulative UF GPA below 2.0 can put you on probation, and individual colleges and majors can ask for more.</div>
       </div>
     </div>
   </section>
@@ -154,7 +195,7 @@ document.querySelectorAll('.faq-question').forEach(btn => {
   let count=0;
   const container=document.getElementById('courses-container');
   function gpaColor(g){if(g<2)return'var(--color-gpa-red)';if(g<3)return'var(--color-gpa-yellow)';if(g<3.5)return'var(--color-gpa-green)';return'var(--color-gpa-blue)';}
-  function gpaLabel(g){if(g>=3.9)return'Summa Cum Laude';if(g>=3.5)return"Dean's List";if(g>=2.0)return'Good Standing';return'Below 2.0 — At Risk';}
+    function gpaLabel(g){if(g>=3.5)return"Dean's List range";if(g>=2.0)return'Above 2.0';return'Below 2.0 — probation range';}
   function buildRow(){
     count++;
     const row=document.createElement('div');row.className='course-row';row.style.gridTemplateColumns='2fr 1fr 1fr auto';
@@ -181,10 +222,10 @@ document.querySelectorAll('.faq-question').forEach(btn => {
     const meter=document.getElementById('gpa-meter');const prox=document.getElementById('proximity');
     if(tCr===0){if(res){res.textContent='—';res.style.color='var(--color-mute)';}if(lbl)lbl.textContent='Enter courses above';if(meter)meter.style.width='0%';if(prox)prox.textContent='';return;}
     const gpa=Math.round((tQP/tCr)*1000000)/1000000;const color=gpaColor(gpa);
-    if(res){res.textContent=(Math.round(gpa*100+1e-9)/100).toFixed(2);res.style.color=color;}
+    if(res){res.textContent=(Math.floor(gpa*100+1e-9)/100).toFixed(2);res.style.color=color;}
     if(lbl){lbl.textContent=gpaLabel(gpa);lbl.style.color=color;}
     if(meter){meter.style.width=Math.min((gpa/4.0)*100,100)+'%';meter.style.background=color;}
-    const thresholds=[{v:3.5,l:"Dean's List (3.5)"},{v:2.0,l:'Good Standing (2.0)'}];
+    const thresholds=[{v:3.5,l:"Dean's List range (3.5)"},{v:2.0,l:'the 2.0 minimum'}];
     let proxMsg='';for(const t of thresholds){if(gpa<t.v){const d=(t.v-gpa).toFixed(2);if(parseFloat(d)<=0.3){proxMsg=`${d} away from ${t.l}`;break;}}}
     if(prox)prox.textContent=proxMsg;
   }

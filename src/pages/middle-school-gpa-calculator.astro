@@ -7,28 +7,43 @@ const faqSchema = {
   "mainEntity": [
     {
       "@type": "Question",
+      "name": "Do middle schools calculate a GPA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Some do and many do not. There is no national standard, and districts choose their own scale and whether to report one at all. Check your student handbook or ask a counselor."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "What is a good GPA in middle school?",
-      "acceptedAnswer": { "@type": "Answer", "text": "A GPA of 3.0 or above is generally considered good in middle school. A 3.5 or higher is excellent. While middle school GPA does not directly affect college admissions, it builds habits and academic foundations that carry into high school where grades do matter for college." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "That depends on what you need it for. Many schools set honor roll levels around 3.0 to 3.5, but the cutoff differs by school, so look up yours rather than assuming."
+      }
     },
     {
       "@type": "Question",
-      "name": "Does middle school GPA affect college admission?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No — colleges do not see or consider your middle school GPA. College admissions are based on high school grades (9th–12th grade), standardized test scores, extracurriculars, and essays. However, middle school performance affects which high school classes you qualify for, which can indirectly impact your college readiness." }
+      "name": "Does my middle school GPA go on my high school transcript?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually not. The exception is a course taken for high school credit in middle school, such as Algebra I. Whether that grade counts toward your high school GPA is a district decision, so ask your counselor."
+      }
     },
     {
       "@type": "Question",
-      "name": "How is middle school GPA calculated?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Middle school GPA is calculated the same way as high school GPA: convert each letter grade to grade points (A=4.0, B=3.0, C=2.0, D=1.0, F=0), multiply by credit hours (or count each class equally if no credits), then divide total grade points by the number of classes. Our calculator handles this automatically." }
+      "name": "Should I change the credits or leave them equal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Leave every class at the same credits if your school treats every class the same. Change them if your school gives some classes more weight than others, for example a full-year class against a semester elective."
+      }
     },
     {
       "@type": "Question",
-      "name": "Can you raise your GPA in middle school?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Because middle school involves many graded semesters, one bad semester has limited impact over time. Consistent improvement each grading period, focusing on core subjects like Math and English, and retaking any failed courses can meaningfully raise your GPA." }
-    },
-    {
-      "@type": "Question",
-      "name": "Does middle school GPA carry over to high school?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No — middle school GPA does not carry over to your high school transcript. High school GPA starts fresh in 9th grade. However, your middle school grades often determine class placement in high school, such as whether you can take Honors or AP courses as a freshman." }
+      "name": "Does this calculator work for 6th, 7th and 8th grade?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Add the classes and grades from any one grading period or a whole year."
+      }
     }
   ]
 };
@@ -36,7 +51,7 @@ const faqSchema = {
 
 <Layout
   title="Middle School GPA Calculator: Free GPA Calculator for 6th 7th 8th Grade"
-  description="Calculate your middle school GPA instantly. Free GPA calculator for 6th, 7th, and 8th grade students. Simple and easy to use."
+  description="Middle school GPA calculator for 6th, 7th and 8th grade. Works for equal-weight classes or credit hours, and explains how schools and districts differ."
   canonical="/middle-school-gpa-calculator"
   schema={faqSchema}
 >
@@ -44,7 +59,7 @@ const faqSchema = {
     <div class="max-w-6xl mx-auto px-4">
       <nav class="breadcrumb mb-4"><a href="/">Home</a><span class="sep">/</span><span>Middle School GPA Calculator</span></nav>
       <h1 class="mb-3">Middle School GPA Calculator</h1>
-      <p class="text-lg mb-4" style="color:var(--color-body);max-width:580px">Free GPA calculator for Middle School students. Uses the standard 4.0 scale. Enter your courses, grades, and credit hours for instant results.</p>
+      <p class="text-lg mb-4" style="color:var(--color-body);max-width:580px">Enter your classes and grades to see a GPA for 6th, 7th or 8th grade. Leave every class at the same credits if your school averages them equally.</p>
       <div class="flex flex-wrap gap-2">
         <span class="badge badge-blue">Middle School</span>
         <span class="badge badge-green">4.0 Scale</span>
@@ -80,9 +95,8 @@ const faqSchema = {
           <div class="gpa-meter-container mb-1"><div id="gpa-meter" class="gpa-meter-fill" style="width:0%"></div></div>
           <div id="proximity" class="text-xs mt-2" style="color:var(--color-brand);min-height:16px"></div>
           <div class="mt-4 pt-4 text-xs text-left" style="border-top:1px solid var(--color-brand-soft);color:var(--color-body)">
-            <div class="flex justify-between mb-1"><span>Good Standing</span><span class="tabular font-medium">2.0+</span></div>
-            <div class="flex justify-between mb-1"><span>Dean's List</span><span class="tabular font-medium">3.5+</span></div>
-            <div class="flex justify-between"><span>Summa Cum Laude</span><span class="tabular font-medium">3.9+</span></div>
+            <div class="flex justify-between mb-1"><span>Honor roll</span><span class="tabular font-medium">set by your school</span></div>
+            <div class="flex justify-between"><span>Good standing</span><span class="tabular font-medium">set by your school</span></div>
           </div>
         </div>
       </div>
@@ -90,10 +104,22 @@ const faqSchema = {
   </section>
 
   <section class="max-w-3xl mx-auto px-4 py-6 prose pb-8">
-    <h2>Middle School GPA Information</h2>
-    <p>Middle school GPA is calculated the same way as high school and college GPA — by converting letter grades to grade points and dividing total quality points by total credit hours. Most middle schools use a standard 4.0 scale: A=4.0, B=3.0, C=2.0, D=1.0, F=0. Some middle schools use a simpler A-F without plus/minus grades.</p>
-    <p>Middle school GPA requirements vary by district. A 3.0+ is generally considered good. Use the No Credits toggle if your school does not track credit hours.</p>
-    <p>Use our <a href="/cumulative-gpa-calculator/">Cumulative GPA Calculator</a> to track GPA across all semesters, or the <a href="/what-if-gpa-calculator/">What If GPA Calculator</a> to simulate future grade scenarios.</p>
+    <h2>There is no national middle school GPA</h2>
+    <p>High schools and colleges report an official GPA. Many middle schools do not, or they use letters, percentages or standards-based marks that never become a number. Where a GPA does exist, the district sets the scale, so the same report card can produce slightly different numbers in different places. Treat what you get here as a planning number, and look in your student handbook or district grading policy for the real rule.</p>
+
+    <h2>The usual method</h2>
+    <p>Most schools that calculate one give 4 points for an A, 3 for a B, 2 for a C, 1 for a D and 0 for an F, then average the classes. If every class counts the same, add the points and divide by the number of classes. To get that here, leave every class at the same credits (the default of 3 works). If your school weights classes by credit or length, enter the real credit hours instead. Some schools add plus and minus grades such as B+ at 3.3, and this calculator supports those as well.</p>
+
+    <h2>A worked example</h2>
+    <p>Six equal classes with grades A, A, B, B, A and C. That is 4 + 4 + 3 + 3 + 4 + 2 = 20 points over 6 classes, a <strong>3.33</strong>. Raising the C to a B would lift it to 3.50 (21 divided by 6), which is a reason to look at your lowest grade first when you are chasing a goal.</p>
+
+    <h2>What middle school GPA is used for</h2>
+    <ul>
+      <li><strong>Honor roll:</strong> many schools publish a GPA or average cutoff for it each term. Ask your school what yours is, because it varies.</li>
+      <li><strong>Program placement:</strong> some districts look at middle school grades for honors, advanced or magnet programs, or for high school course placement.</li>
+      <li><strong>High school credit:</strong> some 8th graders take courses such as Algebra I or a world language for high school credit. Whether that grade appears on the high school transcript and counts in the high school GPA is decided by the district, so ask your counselor before assuming either way.</li>
+    </ul>
+    <p>When you start high school, switch to the <a href="/high-school-gpa-calculator/">high school GPA calculator</a>, which handles weighted honors and AP courses and credits.</p>
     <div class="not-prose flex flex-wrap gap-2 mt-4">
       <a href="/college-gpa-calculator/" class="btn btn-secondary btn-sm">College GPA Calculator</a>
       <a href="/cumulative-gpa-calculator/" class="btn btn-secondary btn-sm">Cumulative GPA</a>
@@ -103,27 +129,27 @@ const faqSchema = {
   </section>
 
   <section class="max-w-3xl mx-auto px-4 pb-12" aria-labelledby="faq-ms">
-    <h2 id="faq-ms" class="mb-6 text-xl font-semibold" style="color:var(--color-ink)">Middle School GPA — Frequently Asked Questions</h2>
+    <h2 id="faq-ms" class="mb-6 text-xl font-semibold" style="color:var(--color-ink)">Middle school GPA: common questions</h2>
     <div>
       <div class="faq-item open">
-        <button class="faq-question" type="button" aria-expanded="true">What is a good GPA in middle school?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div class="faq-answer">A GPA of 3.0 or above is generally considered good in middle school. A 3.5 or higher is excellent. While middle school GPA does not directly affect college admissions, it builds habits and academic foundations that carry into high school where grades do matter for college.</div>
+        <button class="faq-question" type="button" aria-expanded="true">Do middle schools calculate a GPA?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-answer">Some do and many do not. There is no national standard, and districts choose their own scale and whether to report one at all. Check your student handbook or ask a counselor.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-question" type="button" aria-expanded="false">Does middle school GPA affect college admission?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div class="faq-answer">No — colleges do not see or consider your middle school GPA. College admissions are based on high school grades (9th–12th grade), standardized test scores, extracurriculars, and essays. However, middle school performance affects which high school classes you qualify for, which can indirectly impact your college readiness.</div>
+        <button class="faq-question" type="button" aria-expanded="false">What is a good GPA in middle school?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-answer">That depends on what you need it for. Many schools set honor roll levels around 3.0 to 3.5, but the cutoff differs by school, so look up yours rather than assuming.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-question" type="button" aria-expanded="false">How is middle school GPA calculated?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div class="faq-answer">Middle school GPA is calculated the same way as high school GPA: convert each letter grade to grade points (A=4.0, B=3.0, C=2.0, D=1.0, F=0), multiply by credit hours (or count each class equally if no credits), then divide total grade points by the number of classes. Our calculator handles this automatically.</div>
+        <button class="faq-question" type="button" aria-expanded="false">Does my middle school GPA go on my high school transcript?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-answer">Usually not. The exception is a course taken for high school credit in middle school, such as Algebra I. Whether that grade counts toward your high school GPA is a district decision, so ask your counselor.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-question" type="button" aria-expanded="false">Can you raise your GPA in middle school?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div class="faq-answer">Yes. Because middle school involves many graded semesters, one bad semester has limited impact over time. Consistent improvement each grading period, focusing on core subjects like Math and English, and retaking any failed courses can meaningfully raise your GPA.</div>
+        <button class="faq-question" type="button" aria-expanded="false">Should I change the credits or leave them equal?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-answer">Leave every class at the same credits if your school treats every class the same. Change them if your school gives some classes more weight than others, for example a full-year class against a semester elective.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-question" type="button" aria-expanded="false">Does middle school GPA carry over to high school?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div class="faq-answer">No — middle school GPA does not carry over to your high school transcript. High school GPA starts fresh in 9th grade. However, your middle school grades often determine class placement in high school, such as whether you can take Honors or AP courses as a freshman.</div>
+        <button class="faq-question" type="button" aria-expanded="false">Does this calculator work for 6th, 7th and 8th grade?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-answer">Yes. Add the classes and grades from any one grading period or a whole year.</div>
       </div>
     </div>
   </section>
@@ -147,7 +173,7 @@ document.querySelectorAll('.faq-question').forEach(btn => {
   var count=0;
   var container=document.getElementById('courses-container');
   function gpaColor(g){return g<2?'var(--color-gpa-red)':g<3?'var(--color-gpa-yellow)':g<3.5?'var(--color-gpa-green)':'var(--color-gpa-blue)';}
-  function gpaLabel(g){return g>=3.9?'Summa Cum Laude':g>=3.5?"Dean's List":g>=2.0?'Good Standing':'At Risk';}
+    function gpaLabel(g){return g>=3.5?'Honor roll range at many schools':g>=3.0?'Strong':g>=2.0?'On track':'Needs attention';}
   function buildRow(){
     count++;
     var row=document.createElement('div');row.className='course-row';row.style.gridTemplateColumns='2fr 1fr 1fr auto';
@@ -177,7 +203,7 @@ document.querySelectorAll('.faq-question').forEach(btn => {
     if(res){res.textContent=(Math.round(gpa*100+1e-9)/100).toFixed(2);res.style.color=color;}
     if(lbl){lbl.textContent=gpaLabel(gpa);lbl.style.color=color;}
     if(meter){meter.style.width=Math.min((gpa/4.0)*100,100)+'%';meter.style.background=color;}
-    var thresholds=[{v:3.5,l:"Dean's List (3.5)"},{v:2.0,l:'Good Standing (2.0)'}];
+    var thresholds=[{v:3.5,l:'honor roll range (3.5)'},{v:3.0,l:'a 3.0'}];
     var proxMsg='';
     for(var i=0;i<thresholds.length;i++){var t=thresholds[i];if(gpa<t.v){var d=(t.v-gpa).toFixed(2);if(parseFloat(d)<=0.3){proxMsg=d+' away from '+t.l;break;}}}
     if(prox)prox.textContent=proxMsg;

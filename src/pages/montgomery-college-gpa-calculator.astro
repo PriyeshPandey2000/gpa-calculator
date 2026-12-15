@@ -7,28 +7,43 @@ const faqSchema = {
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "What GPA do you need to graduate from Montgomery College?",
-      "acceptedAnswer": { "@type": "Answer", "text": "You must have at least a 2.0 cumulative GPA to graduate from Montgomery College. This applies to all degree and certificate programs. Falling below 2.0 places you on academic probation and makes you ineligible to graduate." }
+      "name": "Does Montgomery College use plus and minus grades?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Its published grading scale has only whole letters: A is 4, B is 3, C is 2, D is 1 and F is 0. Grades such as I, P, AU and W carry no grade points."
+      }
     },
     {
       "@type": "Question",
-      "name": "What GPA do you need to transfer from Montgomery College?",
-      "acceptedAnswer": { "@type": "Answer", "text": "You should have at least a 2.5 GPA to transfer from Montgomery College to most four-year institutions. Competitive universities and programs may require 3.0 or higher. Maryland's guaranteed transfer agreements may have specific GPA requirements." }
+      "name": "If I repeat a course, does the old grade still count?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both attempts stay on your transcript, but only the GPA hours from the last attempt are used in your GPA. A course can be attempted three times, and a counselor has to clear a third registration."
+      }
     },
     {
       "@type": "Question",
-      "name": "What GPA do you need to transfer to University of Maryland from Montgomery College?",
-      "acceptedAnswer": { "@type": "Answer", "text": "The majority of students admitted to the University of Maryland via transfer from Montgomery College have at least a 3.5 cumulative GPA. UMD is competitive for transfer students — a higher GPA improves your chances significantly." }
+      "name": "What GPA puts me on academic restriction or suspension?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Restriction applies at 12 or more GPA hours with a cumulative GPA below 1.75. Suspension applies at 30 or more GPA hours with a GPA below 1.25. Below 2.0 on its own is academic alert."
+      }
     },
     {
       "@type": "Question",
-      "name": "What GPA do you need for Montgomery College Honors Program?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Admission to the Montgomery College Honors Program requires a minimum cumulative GPA of 3.2 with at least 12 completed credit hours, including ENGL101 with an A or B grade. Students must maintain a 3.2 GPA to remain in the program." }
+      "name": "What GPA do I need for the Montgomery College Dean's List?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A semester GPA of 3.50 or higher with at least six GPA hours, not counting developmental, ESOL or non-credit courses."
+      }
     },
     {
       "@type": "Question",
-      "name": "What is academic probation at Montgomery College?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Students whose cumulative GPA falls below 2.0 at Montgomery College are placed on academic probation. Probationary students must raise their GPA to at least 2.0 within the next enrolled semester or face academic suspension." }
+      "name": "What GPA do I need to graduate from Montgomery College?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A 2.0 cumulative GPA and a 2.0 in the courses of your program for a certificate or associate degree. The A.A.T. teaching transfer degree needs 2.75."
+      }
     }
   ]
 };
@@ -36,7 +51,7 @@ const faqSchema = {
 
 <Layout
   title="Montgomery College GPA Calculator: Free GPA Calculator"
-  description="Calculate your Montgomery College GPA instantly. Free GPA calculator for Montgomery College Maryland students on the standard 4.0 scale."
+  description="Montgomery College GPA calculator using whole letters (A 4, B 3, C 2, D 1, F 0), with how the college handles repeats, restriction, suspension and Dean's List."
   canonical="/montgomery-college-gpa-calculator"
   schema={faqSchema}
 >
@@ -44,7 +59,7 @@ const faqSchema = {
     <div class="max-w-6xl mx-auto px-4">
       <nav class="breadcrumb mb-4"><a href="/">Home</a><span class="sep">/</span><span>Montgomery College GPA Calculator</span></nav>
       <h1 class="mb-3">Montgomery College GPA Calculator</h1>
-      <p class="text-lg mb-4" style="color:var(--color-body);max-width:580px">Free GPA calculator for Montgomery College students. Uses the standard 4.0 scale. Enter your courses, grades, and credit hours for instant results.</p>
+      <p class="text-lg mb-4" style="color:var(--color-body);max-width:580px">Uses Montgomery College's whole-letter scale from its 2026-2027 academic regulations. Enter your courses, grades and credit hours.</p>
       <div class="flex flex-wrap gap-2">
         <span class="badge badge-blue">Montgomery College</span>
         <span class="badge badge-green">4.0 Scale</span>
@@ -80,8 +95,9 @@ const faqSchema = {
           <div class="gpa-meter-container mb-1"><div id="gpa-meter" class="gpa-meter-fill" style="width:0%"></div></div>
           <div id="proximity" class="text-xs mt-2" style="color:var(--color-brand);min-height:16px"></div>
           <div class="mt-4 pt-4 text-xs text-left" style="border-top:1px solid var(--color-brand-soft);color:var(--color-body)">
-            <div class="flex justify-between mb-1"><span>Good Standing</span><span class="tabular font-medium">2.0+</span></div>
-            <div class="flex justify-between"><span>Dean's List</span><span class="tabular font-medium">3.5+</span></div>
+            <div class="flex justify-between mb-1"><span>Good standing</span><span class="tabular font-medium">2.0+</span></div>
+            <div class="flex justify-between mb-1"><span>Dean's List</span><span class="tabular font-medium">3.5+</span></div>
+            <div class="flex justify-between"><span>Restriction</span><span class="tabular font-medium">below 1.75</span></div>
           </div>
         </div>
       </div>
@@ -89,10 +105,30 @@ const faqSchema = {
   </section>
 
   <section class="max-w-3xl mx-auto px-4 py-6 prose pb-8">
-    <h2>Montgomery College GPA Information</h2>
-    <p>Montgomery College (Maryland) uses the standard 4.0 GPA scale with whole-letter grades (no plus/minus): A=4, B=3, C=2, D=1, F=0. Audit and withdrawal grades are not counted. Students must maintain a 2.0 cumulative GPA to remain in good academic standing. The college has three campuses: Rockville, Germantown, and Takoma Park/Silver Spring.</p>
-    <p>Good standing: 2.0+ GPA. Honor roll typically requires 3.5+ GPA. Check with Montgomery College registrar for honors requirements.</p>
-    <p>Use our <a href="/cumulative-gpa-calculator/">Cumulative GPA Calculator</a> to track GPA across all semesters, or the <a href="/what-if-gpa-calculator/">What If GPA Calculator</a> to simulate future grade scenarios.</p>
+    <h2>Whole letters only</h2>
+    <p>Montgomery College's grading scale has five grades that carry points: A is 4, B is 3, C is 2, D is 1 and F is 0. There are no pluses or minuses. Everything else on the transcript, including I, IC, P, AU, W, WC, S and U, has no grade points and is left out of the GPA. The calculator accepts P and W for convenience and ignores them.</p>
+    <p>The GPA is total quality points divided by total GPA hours. You can see a semester GPA and a cumulative one on your transcript, and transfer credit and other advanced standing are not included.</p>
+
+    <h2>A worked example</h2>
+    <p>English (3 credits, B), Math (4 credits, A), Biology (4 credits, C) and History (3 credits, B). That is 9 + 16 + 8 + 9 = 42 quality points over 14 hours, exactly <strong>3.00</strong>. If you retake Biology and earn an A, the new grade counts instead of the C and the total becomes 50 over 14, or 3.57.</p>
+
+    <h2>How repeats work</h2>
+    <p>Every attempt stays on your transcript, but when a course is repeated only the GPA hours from the last attempt are used. A course can be attempted three times unless the catalog says otherwise. After the second attempt a registration block stops you from signing up a third time until you meet with a counselor or academic program advisor. Nursing and allied health courses have their own rules.</p>
+
+    <h2>Standing, restriction and suspension</h2>
+    <ul>
+      <li><strong>Good academic standing:</strong> a cumulative GPA of 2.0 or higher.</li>
+      <li><strong>Academic alert:</strong> a cumulative GPA below 2.0 with at least one GPA hour, when you are not on restriction or suspension. It is a nudge to see an advisor.</li>
+      <li><strong>Academic restriction:</strong> at least 12 GPA hours and a cumulative GPA below 1.75. You need advising before you register and are limited to two college-level courses or six hours a semester until you reach 1.75.</li>
+      <li><strong>Academic suspension:</strong> at least 30 GPA hours and a GPA below 1.25. You cannot take college-level courses at Montgomery for a full fall or spring semester. When you return you are placed on restriction, and you can appeal suspension to the Dean of Student Affairs.</li>
+    </ul>
+
+    <h2>Dean's List and graduating with honors</h2>
+    <p>The Dean's List needs a semester GPA of 3.50 or higher and at least six GPA hours, not counting developmental, English-for-non-native-speaker or non-credit courses. A student whose final cumulative GPA is 3.50 or higher graduates "with honors." To earn a certificate or associate degree you need a 2.0 cumulative GPA and a 2.0 in the courses of your program, and the teaching transfer degree (A.A.T.) asks for 2.75.</p>
+
+    <h2>Where these numbers come from</h2>
+    <p>Checked against the school's own published pages in December 2026. Policies change, so treat your school's current catalog and registrar as the final word.</p>
+    <ul><li><a href="https://catalog.montgomerycollege.edu/mime/media/22/1210/academic-regulations-2026-2027.pdf" target="_blank" rel="noopener noreferrer">Montgomery College: Academic Regulations and Standards 2026-2027 (PDF)</a></li><li><a href="https://advocate.montgomerycollege.edu/counseling-and-advising/grade-point-average-and-academic-standing.html" target="_blank" rel="noopener noreferrer">Montgomery College: Grade point average and academic standing</a></li></ul>
     <div class="not-prose flex flex-wrap gap-2 mt-4">
       <a href="/college-gpa-calculator/" class="btn btn-secondary btn-sm">College GPA Calculator</a>
       <a href="/cumulative-gpa-calculator/" class="btn btn-secondary btn-sm">Cumulative GPA</a>
@@ -102,27 +138,27 @@ const faqSchema = {
   </section>
 
   <section class="max-w-3xl mx-auto px-4 pb-12" aria-labelledby="faq-mc">
-    <h2 id="faq-mc" class="mb-6 text-xl font-semibold" style="color:var(--color-ink)">Montgomery College GPA — Frequently Asked Questions</h2>
+    <h2 id="faq-mc" class="mb-6 text-xl font-semibold" style="color:var(--color-ink)">Montgomery College GPA: common questions</h2>
     <div>
       <div class="faq-item open">
-        <button class="faq-question" type="button" aria-expanded="true">What GPA do you need to graduate from Montgomery College?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div class="faq-answer">You must have at least a 2.0 cumulative GPA to graduate from Montgomery College. This applies to all degree and certificate programs. Falling below 2.0 places you on academic probation and makes you ineligible to graduate.</div>
+        <button class="faq-question" type="button" aria-expanded="true">Does Montgomery College use plus and minus grades?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-answer">Its published grading scale has only whole letters: A is 4, B is 3, C is 2, D is 1 and F is 0. Grades such as I, P, AU and W carry no grade points.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-question" type="button" aria-expanded="false">What GPA do you need to transfer from Montgomery College?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div class="faq-answer">You should have at least a 2.5 GPA to transfer from Montgomery College to most four-year institutions. Competitive universities and programs may require 3.0 or higher. Maryland's guaranteed transfer agreements may have specific GPA requirements.</div>
+        <button class="faq-question" type="button" aria-expanded="false">If I repeat a course, does the old grade still count?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-answer">Both attempts stay on your transcript, but only the GPA hours from the last attempt are used in your GPA. A course can be attempted three times, and a counselor has to clear a third registration.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-question" type="button" aria-expanded="false">What GPA do you need to transfer to University of Maryland from Montgomery College?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div class="faq-answer">The majority of students admitted to the University of Maryland via transfer from Montgomery College have at least a 3.5 cumulative GPA. UMD is competitive for transfer students — a higher GPA improves your chances significantly.</div>
+        <button class="faq-question" type="button" aria-expanded="false">What GPA puts me on academic restriction or suspension?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-answer">Restriction applies at 12 or more GPA hours with a cumulative GPA below 1.75. Suspension applies at 30 or more GPA hours with a GPA below 1.25. Below 2.0 on its own is academic alert.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-question" type="button" aria-expanded="false">What GPA do you need for Montgomery College Honors Program?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div class="faq-answer">Admission to the Montgomery College Honors Program requires a minimum cumulative GPA of 3.2 with at least 12 completed credit hours, including ENGL101 with an A or B grade. Students must maintain a 3.2 GPA to remain in the program.</div>
+        <button class="faq-question" type="button" aria-expanded="false">What GPA do I need for the Montgomery College Dean's List?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-answer">A semester GPA of 3.50 or higher with at least six GPA hours, not counting developmental, ESOL or non-credit courses.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-question" type="button" aria-expanded="false">What is academic probation at Montgomery College?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div class="faq-answer">Students whose cumulative GPA falls below 2.0 at Montgomery College are placed on academic probation. Probationary students must raise their GPA to at least 2.0 within the next enrolled semester or face academic suspension.</div>
+        <button class="faq-question" type="button" aria-expanded="false">What GPA do I need to graduate from Montgomery College?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-answer">A 2.0 cumulative GPA and a 2.0 in the courses of your program for a certificate or associate degree. The A.A.T. teaching transfer degree needs 2.75.</div>
       </div>
     </div>
   </section>
@@ -146,7 +182,7 @@ document.querySelectorAll('.faq-question').forEach(btn => {
   var count=0;
   var container=document.getElementById('courses-container');
   function gpaColor(g){return g<2?'var(--color-gpa-red)':g<3?'var(--color-gpa-yellow)':g<3.5?'var(--color-gpa-green)':'var(--color-gpa-blue)';}
-  function gpaLabel(g){return g>=3.5?"Dean's List":g>=2.0?'Good Standing':'At Risk';}
+    function gpaLabel(g){return g>=3.5?"Dean's List level":g>=2.0?'Good Standing':'Academic Alert range';}
   function buildRow(){
     count++;
     var row=document.createElement('div');row.className='course-row';row.style.gridTemplateColumns='2fr 1fr 1fr auto';
@@ -176,7 +212,7 @@ document.querySelectorAll('.faq-question').forEach(btn => {
     if(res){res.textContent=(Math.round(gpa*100+1e-9)/100).toFixed(2);res.style.color=color;}
     if(lbl){lbl.textContent=gpaLabel(gpa);lbl.style.color=color;}
     if(meter){meter.style.width=Math.min((gpa/4.0)*100,100)+'%';meter.style.background=color;}
-    var thresholds=[{v:3.5,l:"Dean's List (3.5)"},{v:2.0,l:'Good Standing (2.0)'}];
+    var thresholds=[{v:3.5,l:"Dean's List level (3.5)"},{v:2.0,l:'Good Standing (2.0)'}];
     var proxMsg='';
     for(var i=0;i<thresholds.length;i++){var t=thresholds[i];if(gpa<t.v){var d=(t.v-gpa).toFixed(2);if(parseFloat(d)<=0.3){proxMsg=d+' away from '+t.l;break;}}}
     if(prox)prox.textContent=proxMsg;
