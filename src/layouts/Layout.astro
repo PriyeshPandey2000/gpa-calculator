@@ -84,20 +84,27 @@ const schemas = [
       <script type="application/ld+json" set:html={JSON.stringify(s)} />
     ))}
 
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BFXMQ2WGX0"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-BFXMQ2WGX0');
-    </script>
-
     <!-- Google AdSense (replace with real publisher ID) -->
     <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXX" crossorigin="anonymous"></script> -->
 
-    <!-- PostHog — session recording + heatmaps -->
+    <!-- Analytics only after consent where the law asks for it (EU, EEA, UK, Switzerland).
+         Elsewhere it loads straight away. The choice is kept in this browser only. -->
     <script is:inline>
+      (function () {
+        var KEY = 'gpa-consent-v1', GA_ID = 'G-BFXMQ2WGX0';
+        // EU, EEA, UK and Switzerland, plus the overseas territories and crown dependencies Cloudflare reports under their own codes.
+        var NEEDS = 'AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH AX GP MQ RE YT GF MF BL JE GG IM GI XX T1'.split(' ');
+        var loaded = false;
+        function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+        function write(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        window.gtag = gtag;
+        // Consent Mode v2: everything off until someone says yes.
+        gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+
+        function loadPostHog() {
       !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="xi Si init Ni ji pr qi Ui $i capture calculateEventProperties Zi register register_once register_for_session unregister unregister_for_session Yi getFeatureFlag getFeatureFlagPayload getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey displaySurvey cancelPendingSurvey canRenderSurvey canRenderSurveyAsync Ki identify setPersonProperties unsetPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset setIdentity clearIdentity get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException addExceptionStep captureLog startExceptionAutocapture stopExceptionAutocapture loadToolbar get_property getSessionProperty Qi Wi createPersonProfile setInternalOrTestUser Ji Fi tn opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing zi debug mr it getPageViewId captureTraceFeedback captureTraceMetric Ri".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
       posthog.init('phc_D6wnkSX6eHkB3AvPmjL5P7TchG6srhgAN5doLC3J6aJs', {
         api_host: 'https://us.i.posthog.com',
@@ -107,6 +114,81 @@ const schemas = [
           maskInputOptions: { password: true },
         },
       });
+        }
+
+        function load() {
+          window['ga-disable-' + GA_ID] = false;
+          gtag('consent', 'update', { analytics_storage: 'granted' });
+          if (loaded) {
+            // Accepting again after a Reject on the same page: just switch both back on.
+            if (window.posthog && window.posthog.opt_in_capturing) window.posthog.opt_in_capturing();
+            return;
+          }
+          loaded = true;
+          var el = document.createElement('script');
+          el.async = true;
+          el.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+          document.head.appendChild(el);
+          gtag('js', new Date());
+          gtag('config', GA_ID);
+          loadPostHog();
+          if (window.posthog && window.posthog.opt_in_capturing) window.posthog.opt_in_capturing();
+        }
+
+        function stop() {
+          window['ga-disable-' + GA_ID] = true;
+          gtag('consent', 'update', { analytics_storage: 'denied' });
+          if (window.posthog) {
+            if (window.posthog.opt_out_capturing) window.posthog.opt_out_capturing();
+            // Forget the anonymous id PostHog keeps in this browser.
+            if (window.posthog.reset) window.posthog.reset();
+          }
+          // Remove Google Analytics cookies already set on this site.
+          document.cookie.split(';').forEach(function (c) {
+            var n = c.split('=')[0].trim();
+            if (!/^_g(a|id|at)/.test(n)) return;
+            var host = location.hostname.split('.').slice(-2).join('.');
+            document.cookie = n + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';
+            document.cookie = n + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=.' + host;
+          });
+        }
+
+        function banner() { return document.getElementById('consent-banner'); }
+        function show() {
+          var b = banner();
+          if (!b) return;
+          b.hidden = false;
+          var first = b.querySelector('button');
+          if (first && document.activeElement === document.body) first.focus({ preventScroll: true });
+        }
+        function hide() { var b = banner(); if (b) b.hidden = true; }
+        function choose(v) {
+          write(v);
+          hide();
+          if (v === 'granted') load(); else stop();
+        }
+        window.__openConsent = show;
+
+        document.addEventListener('DOMContentLoaded', function () {
+          var b = banner();
+          if (!b) return;
+          b.querySelector('[data-consent="granted"]').addEventListener('click', function () { choose('granted'); });
+          b.querySelector('[data-consent="denied"]').addEventListener('click', function () { choose('denied'); });
+        });
+
+        var saved = read();
+        if (saved === 'granted') { load(); return; }
+        if (saved === 'denied') return;
+        // No choice yet: ask the visitor's country from Cloudflare. If it cannot be read, ask anyway.
+        fetch('/cdn-cgi/trace', { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.text() : ''; })
+          .then(function (t) { var m = /^loc=([A-Z]{2})/m.exec(t); return !m || NEEDS.indexOf(m[1]) !== -1; })
+          .catch(function () { return true; })
+          .then(function (ask) {
+            if (!ask) { load(); return; }
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show); else show();
+          });
+      })();
     </script>
 
     <!-- Dark mode: apply before paint to prevent flash -->
@@ -258,6 +340,7 @@ const schemas = [
               <li><a href="/contact/" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Contact</a></li>
               <li><a href="/privacy-policy/" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Privacy Policy</a></li>
               <li><a href="/terms-of-service/" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Terms of Service</a></li>
+              <li><button type="button" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors text-left" onclick="window.__openConsent && window.__openConsent()">Cookie settings</button></li>
             </ul>
           </div>
         </div>
@@ -306,5 +389,17 @@ const schemas = [
         menuToggle.setAttribute('aria-expanded', String(!isOpen));
       });
     </script>
-  </body>
+  
+    <!-- Cookie consent (analytics). Shown only where consent is required. -->
+    <div id="consent-banner" class="consent-banner print:hidden" role="dialog" aria-modal="false" aria-labelledby="consent-title" hidden>
+      <div class="consent-text">
+        <p id="consent-title" class="consent-title">Help us improve this site?</p>
+        <p>We use Google Analytics and PostHog to count visits and record how the calculators are used, so we can fix problems. <a href="/privacy-policy/">Privacy Policy</a></p>
+      </div>
+      <div class="consent-actions">
+        <button type="button" class="btn btn-secondary" data-consent="denied">Reject</button>
+        <button type="button" class="btn btn-secondary" data-consent="granted">Accept</button>
+      </div>
+    </div>
+</body>
 </html>
