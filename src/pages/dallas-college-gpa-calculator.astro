@@ -7,28 +7,43 @@ const faqSchema = {
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "What GPA do you need to stay in good standing at Dallas College?",
-      "acceptedAnswer": { "@type": "Answer", "text": "A cumulative GPA of 2.0 or higher is required to remain in good academic standing at Dallas College. Students falling below this threshold are placed on academic probation." }
+      "name": "How does Dallas College calculate GPA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each grade is worth points per credit hour: A is 4, B is 3, C is 2, D is 1, and F or WF is 0. Multiply by the credit hours, add the points, and divide by your total attempted hours."
+      }
     },
     {
       "@type": "Question",
-      "name": "What happens if your GPA falls below 2.0 at Dallas College?",
-      "acceptedAnswer": { "@type": "Answer", "text": "If your cumulative GPA falls below 2.0 at Dallas College, you are placed on academic probation. You must raise your GPA to 2.0 or above by the end of the following semester or face academic suspension, which can affect financial aid eligibility." }
+      "name": "What GPA puts me on academic probation at Dallas College?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A cumulative GPA below 2.0. You return to good standing when your cumulative GPA reaches at least 2.0, and standing is reviewed at the end of each term."
+      }
     },
     {
       "@type": "Question",
-      "name": "What GPA do you need to transfer from Dallas College to a university?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Most four-year universities in Texas require a minimum 2.5 GPA for transfer from Dallas College, though competitive programs and universities like UT Austin may require 3.0 or higher. Check the specific requirements of the university you are transferring to." }
+      "name": "Is academic standing the same as financial aid progress?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. They are separate processes. Financial aid SAP asks for a 2.0 cumulative GPA, completion of 67% of attempted hours, and staying within 150% of your program's length."
+      }
     },
     {
       "@type": "Question",
-      "name": "Does Dallas College use a 4.0 GPA scale?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Dallas College uses the standard 4.0 GPA scale with whole-letter grades (no plus/minus): A=4.0, B=3.0, C=2.0, D=1.0, F=0. This scale applies across all Dallas College campuses including Brookhaven, Cedar Valley, Eastfield, El Centro, Mountain View, North Lake, and Richland." }
+      "name": "Does this calculator match my official Dallas College GPA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It uses the scale the college publishes, so it should for straightforward semesters. Repeated courses, withdrawals and special grades follow the catalog, so confirm the official number in your student account."
+      }
     },
     {
       "@type": "Question",
-      "name": "How many credits do I need to graduate from Dallas College?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Dallas College Associate Degree programs typically require 60 credit hours. Certificate programs vary from 15 to 45+ credit hours depending on the field. Check your specific program's degree plan in the Dallas College catalog for exact requirements." }
+      "name": "Does a W affect my GPA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The college's published GPA guide lists points for A through F and WF only. A W is not part of that calculation, but check the catalog for how withdrawals affect your attempted hours and financial aid."
+      }
     }
   ]
 };
@@ -36,7 +51,7 @@ const faqSchema = {
 
 <Layout
   title="Dallas College GPA Calculator: Semester and Cumulative GPA"
-  description="Free Dallas College GPA calculator for semester and cumulative GPA on the 4.0 scale. Includes the 2.0 good-standing GPA and transfer requirements."
+  description="Dallas College GPA calculator on the college's whole-letter scale (A 4, B 3, C 2, D 1, F 0), with how probation and good standing work."
   canonical="/dallas-college-gpa-calculator"
   schema={faqSchema}
 >
@@ -44,7 +59,7 @@ const faqSchema = {
     <div class="max-w-6xl mx-auto px-4">
       <nav class="breadcrumb mb-4"><a href="/">Home</a><span class="sep">/</span><span>Dallas College GPA Calculator</span></nav>
       <h1 class="mb-3">Dallas College GPA Calculator</h1>
-      <p class="text-lg mb-4" style="color:var(--color-body);max-width:580px">Free GPA calculator for Dallas College students. Uses the standard 4.0 scale. Enter your courses, grades, and credit hours for instant results.</p>
+      <p class="text-lg mb-4" style="color:var(--color-body);max-width:580px">Uses Dallas College's own scale of whole letter grades. Enter your courses, grades and credit hours for a semester or cumulative GPA.</p>
       <div class="flex flex-wrap gap-2">
         <span class="badge badge-blue">Dallas College</span>
         <span class="badge badge-green">4.0 Scale</span>
@@ -80,9 +95,8 @@ const faqSchema = {
           <div class="gpa-meter-container mb-1"><div id="gpa-meter" class="gpa-meter-fill" style="width:0%"></div></div>
           <div id="proximity" class="text-xs mt-2" style="color:var(--color-brand);min-height:16px"></div>
           <div class="mt-4 pt-4 text-xs text-left" style="border-top:1px solid var(--color-brand-soft);color:var(--color-body)">
-            <div class="flex justify-between mb-1"><span>Good Standing</span><span class="tabular font-medium">2.0+</span></div>
-            <div class="flex justify-between mb-1"><span>Dean's List</span><span class="tabular font-medium">3.5+</span></div>
-            <div class="flex justify-between"><span>Summa Cum Laude</span><span class="tabular font-medium">3.9+</span></div>
+            <div class="flex justify-between mb-1"><span>Good standing</span><span class="tabular font-medium">2.0+ cumulative</span></div>
+            <div class="flex justify-between"><span>Probation</span><span class="tabular font-medium">below 2.0</span></div>
           </div>
         </div>
       </div>
@@ -90,10 +104,25 @@ const faqSchema = {
   </section>
 
   <section class="max-w-3xl mx-auto px-4 py-6 prose pb-8">
-    <h2>Dallas College GPA Information</h2>
-    <p>Dallas College (formerly Dallas County Community College District) uses the standard 4.0 GPA scale. Students must maintain a cumulative GPA of 2.0 or higher for good academic standing. Dallas College includes multiple campuses: Brookhaven, Cedar Valley, Eastfield, El Centro, Mountain View, North Lake, and Richland.</p>
-    <p>Good standing requires 2.0+ cumulative GPA. Contact Dallas College registrar for specific program GPA requirements.</p>
-    <p>Use our <a href="/cumulative-gpa-calculator/">Cumulative GPA Calculator</a> to track GPA across all semesters, or the <a href="/what-if-gpa-calculator/">What If GPA Calculator</a> to simulate future grade scenarios.</p>
+    <h2>How Dallas College counts your grades</h2>
+    <p>Dallas College, which used to be the Dallas County Community College District, gives points per credit hour as follows: A is 4, B is 3, C is 2, D is 1, and F or WF is 0. To get your GPA, multiply each course's credit hours by its grade value, add them up, and divide by all your attempted hours. The college's own planning tool says the same thing. Its worked example is 15 attempted hours and 42 points, which is a 2.8.</p>
+    <p>The college's published pages list those five values and no plus or minus grades. If your transcript ever shows something different, go by the transcript.</p>
+
+    <h2>A worked example</h2>
+    <p>Take five 3-credit courses with grades A, B, B, C and A. The points are 12 + 9 + 9 + 6 + 12 = 48 across 15 hours, so the semester GPA is <strong>3.20</strong>. Change the C to a D and it drops to 3.00. With whole letters, one grade moves a semester GPA by about a fifth of a point when the courses carry equal credit.</p>
+
+    <h2>What good standing and probation mean</h2>
+    <p>Dallas College looks at academic standing at the end of each term. You are placed on academic probation when your cumulative GPA falls below 2.0, and you return to good standing when it reaches 2.0 again. The target the college sets is a 2.0 for the term and a 2.0 cumulative. In fall 2026, students on probation were asked to meet twice with a Success Coach and sign a probation contract. Students who do not meet the requirements of their standing can move on to suspension or dismissal, and the college's catalog has those details.</p>
+
+    <h2>Standing is not the same as financial aid</h2>
+    <p>The college says academic standing and Satisfactory Academic Progress for financial aid are separate processes. SAP asks for a 2.0 cumulative GPA, completion of 67% of the hours you attempt, and a total that stays within 150% of your program's length. You can be fine in one and flagged in the other, so check both if you receive aid.</p>
+
+    <h2>If you plan to transfer</h2>
+    <p>Many universities recalculate a transfer GPA from your college transcript using their own rules, so the number you see here may not be the one a receiving school uses. Use this page for planning your Dallas College term, and ask your transfer advisor how your target school treats it.</p>
+
+    <h2>Where these numbers come from</h2>
+    <p>Checked against the school's own published pages in December 2026. Policies change, so treat your school's current catalog and registrar as the final word.</p>
+    <ul><li><a href="https://www.dallascollege.edu/resources/success-coaching/academic-standing/" target="_blank" rel="noopener noreferrer">Dallas College: Academic standing</a></li><li><a href="https://www.dallascollege.edu/resources/success-coaching/gpa-calculator/" target="_blank" rel="noopener noreferrer">Dallas College: GPA calculator guide</a></li><li><a href="https://www.dallascollege.edu/paying-for-college/financial-aid/keeping-aid/sap/" target="_blank" rel="noopener noreferrer">Dallas College: Satisfactory Academic Progress</a></li></ul>
     <div class="not-prose flex flex-wrap gap-2 mt-4">
       <a href="/college-gpa-calculator/" class="btn btn-secondary btn-sm">College GPA Calculator</a>
       <a href="/cumulative-gpa-calculator/" class="btn btn-secondary btn-sm">Cumulative GPA</a>
@@ -103,27 +132,27 @@ const faqSchema = {
   </section>
 
   <section class="max-w-3xl mx-auto px-4 pb-12" aria-labelledby="faq-dallas">
-    <h2 id="faq-dallas" class="mb-6 text-xl font-semibold" style="color:var(--color-ink)">Dallas College GPA — Frequently Asked Questions</h2>
+    <h2 id="faq-dallas" class="mb-6 text-xl font-semibold" style="color:var(--color-ink)">Dallas College GPA: common questions</h2>
     <div>
       <div class="faq-item open">
-        <button class="faq-question" type="button" aria-expanded="true">What GPA do you need to stay in good standing at Dallas College?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div class="faq-answer">A cumulative GPA of 2.0 or higher is required to remain in good academic standing at Dallas College. Students falling below this threshold are placed on academic probation.</div>
+        <button class="faq-question" type="button" aria-expanded="true">How does Dallas College calculate GPA?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-answer">Each grade is worth points per credit hour: A is 4, B is 3, C is 2, D is 1, and F or WF is 0. Multiply by the credit hours, add the points, and divide by your total attempted hours.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-question" type="button" aria-expanded="false">What happens if your GPA falls below 2.0 at Dallas College?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div class="faq-answer">If your cumulative GPA falls below 2.0 at Dallas College, you are placed on academic probation. You must raise your GPA to 2.0 or above by the end of the following semester or face academic suspension, which can affect financial aid eligibility.</div>
+        <button class="faq-question" type="button" aria-expanded="false">What GPA puts me on academic probation at Dallas College?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-answer">A cumulative GPA below 2.0. You return to good standing when your cumulative GPA reaches at least 2.0, and standing is reviewed at the end of each term.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-question" type="button" aria-expanded="false">What GPA do you need to transfer from Dallas College to a university?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div class="faq-answer">Most four-year universities in Texas require a minimum 2.5 GPA for transfer from Dallas College, though competitive programs and universities like UT Austin may require 3.0 or higher. Check the specific requirements of the university you are transferring to.</div>
+        <button class="faq-question" type="button" aria-expanded="false">Is academic standing the same as financial aid progress?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-answer">No. They are separate processes. Financial aid SAP asks for a 2.0 cumulative GPA, completion of 67% of attempted hours, and staying within 150% of your program's length.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-question" type="button" aria-expanded="false">Does Dallas College use a 4.0 GPA scale?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div class="faq-answer">Yes. Dallas College uses the standard 4.0 GPA scale with whole-letter grades (no plus/minus): A=4.0, B=3.0, C=2.0, D=1.0, F=0. This scale applies across all Dallas College campuses including Brookhaven, Cedar Valley, Eastfield, El Centro, Mountain View, North Lake, and Richland.</div>
+        <button class="faq-question" type="button" aria-expanded="false">Does this calculator match my official Dallas College GPA?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-answer">It uses the scale the college publishes, so it should for straightforward semesters. Repeated courses, withdrawals and special grades follow the catalog, so confirm the official number in your student account.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-question" type="button" aria-expanded="false">How many credits do I need to graduate from Dallas College?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div class="faq-answer">Dallas College Associate Degree programs typically require 60 credit hours. Certificate programs vary from 15 to 45+ credit hours depending on the field. Check your specific program's degree plan in the Dallas College catalog for exact requirements.</div>
+        <button class="faq-question" type="button" aria-expanded="false">Does a W affect my GPA?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-answer">The college's published GPA guide lists points for A through F and WF only. A W is not part of that calculation, but check the catalog for how withdrawals affect your attempted hours and financial aid.</div>
       </div>
     </div>
   </section>
@@ -147,7 +176,7 @@ document.querySelectorAll('.faq-question').forEach(btn => {
   var count=0;
   var container=document.getElementById('courses-container');
   function gpaColor(g){return g<2?'var(--color-gpa-red)':g<3?'var(--color-gpa-yellow)':g<3.5?'var(--color-gpa-green)':'var(--color-gpa-blue)';}
-  function gpaLabel(g){return g>=3.9?'Summa Cum Laude':g>=3.5?"Dean's List":g>=2.0?'Good Standing':'At Risk';}
+    function gpaLabel(g){return g>=2.0?'Good Standing':'Probation range';}
   function buildRow(){
     count++;
     var row=document.createElement('div');row.className='course-row';row.style.gridTemplateColumns='2fr 1fr 1fr auto';
@@ -173,13 +202,13 @@ document.querySelectorAll('.faq-question').forEach(btn => {
     var res=document.getElementById('gpa-result');var lbl=document.getElementById('gpa-label');
     var meter=document.getElementById('gpa-meter');var prox=document.getElementById('proximity');
     if(tCr===0){if(res){res.textContent='\u2014';res.style.color='var(--color-mute)';}if(lbl)lbl.textContent='Enter courses above';if(meter)meter.style.width='0%';if(prox)prox.textContent='';return;}
-    var gpa=Math.round((tQP/tCr)*1000000)/1000000;var color=gpaColor(gpa);
+    var gpa=Math.round((tQP/tCr)*1000000)/1000000;var shown=Math.round(gpa*100+1e-9)/100;var color=gpaColor(shown);
     if(res){res.textContent=(Math.round(gpa*100+1e-9)/100).toFixed(2);res.style.color=color;}
-    if(lbl){lbl.textContent=gpaLabel(gpa);lbl.style.color=color;}
+    if(lbl){lbl.textContent=gpaLabel(shown);lbl.style.color=color;}
     if(meter){meter.style.width=Math.min((gpa/4.0)*100,100)+'%';meter.style.background=color;}
-    var thresholds=[{v:3.5,l:"Dean's List (3.5)"},{v:2.0,l:'Good Standing (2.0)'}];
+    var thresholds=[{v:2.0,l:'Good Standing (2.0)'}];
     var proxMsg='';
-    for(var i=0;i<thresholds.length;i++){var t=thresholds[i];if(gpa<t.v){var d=(t.v-gpa).toFixed(2);if(parseFloat(d)<=0.3){proxMsg=d+' away from '+t.l;break;}}}
+    for(var i=0;i<thresholds.length;i++){var t=thresholds[i];if(shown<t.v){var d=(t.v-shown).toFixed(2);if(parseFloat(d)<=0.3){proxMsg=d+' away from '+t.l;break;}}}
     if(prox)prox.textContent=proxMsg;
   }
   var addBtn=document.getElementById('add-btn');if(addBtn)addBtn.addEventListener('click',add);

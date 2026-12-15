@@ -7,28 +7,43 @@ const faqSchema = {
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "What is Snow College academic probation GPA?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Students whose cumulative GPA falls below 2.0 are placed on academic probation at Snow College. Students on probation may enroll in no more than 13 credit hours per semester and must raise their GPA to avoid academic suspension." }
+      "name": "What is Snow College's GPA scale?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A is 4.0, A- 3.7, B+ 3.3, B 3.0, B- 2.7, C+ 2.3, C 2.0, C- 1.7, D+ 1.3, D 1.0, D- 0.7 and F 0.0. I, P, CR, NC, AU and W do not affect your GPA, while UW and IE count as 0.0."
+      }
     },
     {
       "@type": "Question",
-      "name": "What is the average GPA at Snow College?",
-      "acceptedAnswer": { "@type": "Answer", "text": "The average unweighted GPA at Snow College is approximately 3.4 on the 4.0 scale. Snow College students who transfer to four-year universities typically have GPAs above this average." }
+      "name": "If I retake a class, which grade counts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only the most recent grade, not necessarily the highest, is calculated in your GPA, and the credit counts once. You get up to three attempts in total, and you should contact the Registration Office so the first grade is discounted."
+      }
     },
     {
       "@type": "Question",
-      "name": "What GPA do you need for Snow College Presidential Scholarship?",
-      "acceptedAnswer": { "@type": "Answer", "text": "The Snow College Presidential Scholarship requires a high school cumulative GPA of 4.0 and an ACT composite score of 28 or higher. To renew the scholarship each semester, students must maintain a 3.7 GPA." }
+      "name": "What is the difference between academic warning and probation at Snow?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Warning means your semester GPA was below 2.0 but your cumulative GPA is still 2.0 or higher. Probation means your cumulative GPA is below 2.0, and it limits you to 13 credit hours a semester until you are back to 2.0."
+      }
     },
     {
       "@type": "Question",
-      "name": "What GPA do you need to transfer from Snow College to a Utah university?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Most Utah four-year universities such as Utah State University and BYU require a minimum 2.5 GPA for transfer from Snow College. Competitive programs may require 3.0 or higher. Snow College has transfer agreements with several Utah institutions." }
+      "name": "What do I need for the Snow College Dean's List?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At least 15 hours of Snow credit numbered 1000 or above during the semester, with transfer credit not counted, and a semester GPA of 3.50 or better."
+      }
     },
     {
       "@type": "Question",
-      "name": "Does Snow College transfer GPA count toward your new school's GPA?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No. When you transfer to a new university, your Snow College GPA typically does not carry over. Your new school starts a fresh GPA based only on coursework completed there. However, transferred credits still count toward your degree requirements." }
+      "name": "What GPA earns graduation honors at Snow?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A cumulative Snow GPA of 3.90 to 4.00 earns summa cum laude, 3.75 to 3.89 magna cum laude and 3.50 to 3.74 cum laude, counting courses numbered 1000 and above."
+      }
     }
   ]
 };
@@ -36,7 +51,7 @@ const faqSchema = {
 
 <Layout
   title="Snow College GPA Calculator: Free GPA Calculator"
-  description="Calculate your Snow College GPA instantly. Free GPA calculator for Snow College Utah students on the standard 4.0 scale."
+  description="Snow College GPA calculator using the Snow scale (A 4.0 down to D- 0.7), with the college's repeat rule, academic renewal, Dean's List and honors cutoffs."
   canonical="/snow-college-gpa-calculator"
   schema={faqSchema}
 >
@@ -44,7 +59,7 @@ const faqSchema = {
     <div class="max-w-6xl mx-auto px-4">
       <nav class="breadcrumb mb-4"><a href="/">Home</a><span class="sep">/</span><span>Snow College GPA Calculator</span></nav>
       <h1 class="mb-3">Snow College GPA Calculator</h1>
-      <p class="text-lg mb-4" style="color:var(--color-body);max-width:580px">Free GPA calculator for Snow College students. Uses the standard 4.0 scale. Enter your courses, grades, and credit hours for instant results.</p>
+      <p class="text-lg mb-4" style="color:var(--color-body);max-width:580px">Uses the Snow College scale from the 2026-2027 catalog. Enter your courses, grades and credits for a semester or cumulative GPA.</p>
       <div class="flex flex-wrap gap-2">
         <span class="badge badge-blue">Snow College</span>
         <span class="badge badge-green">4.0 Scale</span>
@@ -80,7 +95,7 @@ const faqSchema = {
           <div class="gpa-meter-container mb-1"><div id="gpa-meter" class="gpa-meter-fill" style="width:0%"></div></div>
           <div id="proximity" class="text-xs mt-2" style="color:var(--color-brand);min-height:16px"></div>
           <div class="mt-4 pt-4 text-xs text-left" style="border-top:1px solid var(--color-brand-soft);color:var(--color-body)">
-            <div class="flex justify-between mb-1"><span>Good Standing</span><span class="tabular font-medium">2.0+</span></div>
+            <div class="flex justify-between mb-1"><span>Good standing</span><span class="tabular font-medium">2.0+</span></div>
             <div class="flex justify-between mb-1"><span>Dean's List</span><span class="tabular font-medium">3.5+</span></div>
             <div class="flex justify-between"><span>Summa Cum Laude</span><span class="tabular font-medium">3.9+</span></div>
           </div>
@@ -89,11 +104,32 @@ const faqSchema = {
     </div>
   </section>
 
-  <section class="max-w-3xl mx-auto px-4 py-6 prose pb-12">
-    <h2>Snow College GPA Information</h2>
-    <p>Snow College (Utah) uses the standard 4.0 GPA scale. Students must maintain a 2.0 cumulative GPA for good academic standing. Snow College is a two-year community college with campuses in Ephraim and Richfield, Utah.</p>
-    <p>Minimum 2.0 GPA for good academic standing. President's List requires 4.0 GPA, Dean's List requires 3.5+ GPA.</p>
-    <p>Use our <a href="/cumulative-gpa-calculator/">Cumulative GPA Calculator</a> to track GPA across all semesters, or the <a href="/what-if-gpa-calculator/">What If GPA Calculator</a> to simulate future grade scenarios.</p>
+  <section class="max-w-3xl mx-auto px-4 py-6 prose pb-8">
+    <h2>The Snow College scale</h2>
+    <p>Snow's catalog lists A at 4.0, A- at 3.7, B+ at 3.3, B at 3.0, B- at 2.7, C+ at 2.3, C at 2.0, C- at 1.7, D+ at 1.3, D at 1.0, D- at 0.7 and F at 0.0. Incompletes (I), passes (P), credits (CR), no credits (NC), audits (AU) and withdrawals (W) do not affect your GPA. An expired incomplete (IE) counts as 0.0, and so does a UW.</p>
+    <p>A UW is an unofficial withdrawal. It applies when you attended at least once and then stopped without dropping the class properly, and it is treated as an F in your GPA. The fix is to submit a drop form by the last day to drop with a W.</p>
+
+    <h2>A worked example</h2>
+    <p>Math (4 credits, B+), English (3 credits, A), a lab (3 credits, C-) and Music (2 credits, A-). Points are 13.2 + 12 + 5.1 + 7.4 = 37.7 over 12 credits, which is <strong>3.14</strong>. If you later retake the lab and earn a B, the new grade replaces the C- and the GPA becomes 41.6 over 12, or 3.47.</p>
+
+    <h2>Retakes and academic renewal</h2>
+    <p>Snow lets you repeat many courses. Both attempts appear on your record, but only the most recent grade, not necessarily the highest one, is calculated in your GPA, and the credit counts once. You can attempt a course three times in total, and you need to contact the Registration Office after the retake so the first grade is discounted. A course repeated at another institution cannot change your Snow GPA.</p>
+    <p>Academic renewal is a one-time option for students whose low grades are at least five years old. It discounts D+, D, D-, E, F and UW grades from that period, but only after you return and complete at least 12 graded credits at Snow with a 2.5 GPA or better. Renewed courses stay on the transcript, no longer count toward graduation or general education, and federal financial aid does not recognize renewal, so talk to financial aid first.</p>
+
+    <h2>Standing: it looks at both your term and your total</h2>
+    <ul>
+      <li><strong>Good standing:</strong> a 2.0 or higher for both the semester and the cumulative GPA.</li>
+      <li><strong>Academic warning:</strong> a semester GPA below 2.0 with a cumulative GPA of 2.0 or higher.</li>
+      <li><strong>Academic probation:</strong> a cumulative GPA below 2.0. You meet an advisor, make a success plan, and are limited to 13 credit hours a semester until the cumulative GPA is back to 2.0.</li>
+    </ul>
+    <p>A probation student who earns a semester GPA below 2.0, and for whom timely graduation is unlikely, can be placed on an involuntary academic deferment for one full semester. Returning students stay on probation and need a 2.0 semester GPA each term, or face dismissal. You need a cumulative 2.0 to graduate.</p>
+
+    <h2>Dean's List and graduation honors</h2>
+    <p>For a semester Dean's List place you need at least 15 hours of Snow credit numbered 1000 or above (transfer credit does not apply) and a semester GPA of 3.50 or better. Graduation honors use your cumulative Snow GPA on courses numbered 1000 and above: 3.90 to 4.00 is summa cum laude, 3.75 to 3.89 is magna cum laude and 3.50 to 3.74 is cum laude.</p>
+
+    <h2>Where these numbers come from</h2>
+    <p>Checked against the school's own published pages in December 2026. Policies change, so treat your school's current catalog and registrar as the final word.</p>
+    <ul><li><a href="https://catalog.snow.edu/registration/grades/" target="_blank" rel="noopener noreferrer">Snow College catalog: Grades</a></li><li><a href="https://catalog.snow.edu/academic-policies/grades/" target="_blank" rel="noopener noreferrer">Snow College catalog: Academic policies, grades and records</a></li></ul>
     <div class="not-prose flex flex-wrap gap-2 mt-4">
       <a href="/college-gpa-calculator/" class="btn btn-secondary btn-sm">College GPA Calculator</a>
       <a href="/cumulative-gpa-calculator/" class="btn btn-secondary btn-sm">Cumulative GPA</a>
@@ -103,27 +139,27 @@ const faqSchema = {
   </section>
 
   <section class="max-w-3xl mx-auto px-4 pb-12" aria-labelledby="faq-snow">
-    <h2 id="faq-snow" class="mb-6 text-xl font-semibold" style="color:var(--color-ink)">Snow College GPA — Frequently Asked Questions</h2>
+    <h2 id="faq-snow" class="mb-6 text-xl font-semibold" style="color:var(--color-ink)">Snow College GPA: common questions</h2>
     <div>
       <div class="faq-item open">
-        <button class="faq-question" type="button" aria-expanded="true">What is Snow College academic probation GPA?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div class="faq-answer">Students whose cumulative GPA falls below 2.0 are placed on academic probation at Snow College. Students on probation may enroll in no more than 13 credit hours per semester and must raise their GPA to avoid academic suspension.</div>
+        <button class="faq-question" type="button" aria-expanded="true">What is Snow College's GPA scale?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-answer">A is 4.0, A- 3.7, B+ 3.3, B 3.0, B- 2.7, C+ 2.3, C 2.0, C- 1.7, D+ 1.3, D 1.0, D- 0.7 and F 0.0. I, P, CR, NC, AU and W do not affect your GPA, while UW and IE count as 0.0.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-question" type="button" aria-expanded="false">What is the average GPA at Snow College?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div class="faq-answer">The average unweighted GPA at Snow College is approximately 3.4 on the 4.0 scale. Snow College students who transfer to four-year universities typically have GPAs above this average.</div>
+        <button class="faq-question" type="button" aria-expanded="false">If I retake a class, which grade counts?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-answer">Only the most recent grade, not necessarily the highest, is calculated in your GPA, and the credit counts once. You get up to three attempts in total, and you should contact the Registration Office so the first grade is discounted.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-question" type="button" aria-expanded="false">What GPA do you need for Snow College Presidential Scholarship?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div class="faq-answer">The Snow College Presidential Scholarship requires a high school cumulative GPA of 4.0 and an ACT composite score of 28 or higher. To renew the scholarship each semester, students must maintain a 3.7 GPA.</div>
+        <button class="faq-question" type="button" aria-expanded="false">What is the difference between academic warning and probation at Snow?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-answer">Warning means your semester GPA was below 2.0 but your cumulative GPA is still 2.0 or higher. Probation means your cumulative GPA is below 2.0, and it limits you to 13 credit hours a semester until you are back to 2.0.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-question" type="button" aria-expanded="false">What GPA do you need to transfer from Snow College to a Utah university?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div class="faq-answer">Most Utah four-year universities such as Utah State University and BYU require a minimum 2.5 GPA for transfer from Snow College. Competitive programs may require 3.0 or higher. Snow College has transfer agreements with several Utah institutions.</div>
+        <button class="faq-question" type="button" aria-expanded="false">What do I need for the Snow College Dean's List?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-answer">At least 15 hours of Snow credit numbered 1000 or above during the semester, with transfer credit not counted, and a semester GPA of 3.50 or better.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-question" type="button" aria-expanded="false">Does Snow College transfer GPA count toward your new school's GPA?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div class="faq-answer">No. When you transfer to a new university, your Snow College GPA typically does not carry over. Your new school starts a fresh GPA based only on coursework completed there. However, transferred credits still count toward your degree requirements.</div>
+        <button class="faq-question" type="button" aria-expanded="false">What GPA earns graduation honors at Snow?<svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-answer">A cumulative Snow GPA of 3.90 to 4.00 earns summa cum laude, 3.75 to 3.89 magna cum laude and 3.50 to 3.74 cum laude, counting courses numbered 1000 and above.</div>
       </div>
     </div>
   </section>
@@ -142,12 +178,12 @@ document.querySelectorAll('.faq-question').forEach(btn => {
 
 <script>
 (function(){
-  var GP={'A+':4.0,'A':4.0,'A-':3.7,'B+':3.3,'B':3.0,'B-':2.7,'C+':2.3,'C':2.0,'C-':1.7,'D+':1.3,'D':1.0,'D-':0.7,'F':0.0};
-  var GRADES=['A+','A','A-','B+','B','B-','C+','C','C-','D+','D','D-','F','P','W'];
+  var GP={'A':4.0,'A-':3.7,'B+':3.3,'B':3.0,'B-':2.7,'C+':2.3,'C':2.0,'C-':1.7,'D+':1.3,'D':1.0,'D-':0.7,'F':0.0};
+  var GRADES=['A','A-','B+','B','B-','C+','C','C-','D+','D','D-','F','P','W'];
   var count=0;
   var container=document.getElementById('courses-container');
   function gpaColor(g){return g<2?'var(--color-gpa-red)':g<3?'var(--color-gpa-yellow)':g<3.5?'var(--color-gpa-green)':'var(--color-gpa-blue)';}
-  function gpaLabel(g){return g>=3.9?'Summa Cum Laude':g>=3.5?"Dean's List":g>=2.0?'Good Standing':'At Risk';}
+    function gpaLabel(g){return g>=3.9?'Summa Cum Laude level':g>=3.75?'Magna Cum Laude level':g>=3.5?"Dean's List level":g>=2.0?'Good Standing':'Below 2.0 — probation range';}
   function buildRow(){
     count++;
     var row=document.createElement('div');row.className='course-row';row.style.gridTemplateColumns='2fr 1fr 1fr auto';
@@ -173,13 +209,13 @@ document.querySelectorAll('.faq-question').forEach(btn => {
     var res=document.getElementById('gpa-result');var lbl=document.getElementById('gpa-label');
     var meter=document.getElementById('gpa-meter');var prox=document.getElementById('proximity');
     if(tCr===0){if(res){res.textContent='\u2014';res.style.color='var(--color-mute)';}if(lbl)lbl.textContent='Enter courses above';if(meter)meter.style.width='0%';if(prox)prox.textContent='';return;}
-    var gpa=Math.round((tQP/tCr)*1000000)/1000000;var color=gpaColor(gpa);
+    var gpa=Math.round((tQP/tCr)*1000000)/1000000;var shown=Math.round(gpa*100+1e-9)/100;var color=gpaColor(shown);
     if(res){res.textContent=(Math.round(gpa*100+1e-9)/100).toFixed(2);res.style.color=color;}
-    if(lbl){lbl.textContent=gpaLabel(gpa);lbl.style.color=color;}
+    if(lbl){lbl.textContent=gpaLabel(shown);lbl.style.color=color;}
     if(meter){meter.style.width=Math.min((gpa/4.0)*100,100)+'%';meter.style.background=color;}
-    var thresholds=[{v:3.5,l:"Dean's List (3.5)"},{v:2.0,l:'Good Standing (2.0)'}];
+    var thresholds=[{v:3.5,l:"Dean's List level (3.5)"},{v:2.0,l:'Good Standing (2.0)'}];
     var proxMsg='';
-    for(var i=0;i<thresholds.length;i++){var t=thresholds[i];if(gpa<t.v){var d=(t.v-gpa).toFixed(2);if(parseFloat(d)<=0.3){proxMsg=d+' away from '+t.l;break;}}}
+    for(var i=0;i<thresholds.length;i++){var t=thresholds[i];if(shown<t.v){var d=(t.v-shown).toFixed(2);if(parseFloat(d)<=0.3){proxMsg=d+' away from '+t.l;break;}}}
     if(prox)prox.textContent=proxMsg;
   }
   var addBtn=document.getElementById('add-btn');if(addBtn)addBtn.addEventListener('click',add);
