@@ -147,7 +147,7 @@ document.querySelectorAll('.faq-question').forEach(btn => {
   var count=0;
   var container=document.getElementById('courses-container');
   function gpaColor(g){return g<2?'var(--color-gpa-red)':g<3?'var(--color-gpa-yellow)':g<3.5?'var(--color-gpa-green)':'var(--color-gpa-blue)';}
-  function gpaLabel(g){return g>=3.9?'Summa Cum Laude':g>=3.5?"Dean's List":g>=3.0?'Good Standing':g>=2.0?'Satisfactory':'At Risk';}
+  function gpaLabel(g){return g>=3.9?'Summa Cum Laude':g>=3.5?"Dean's List":g>=2.0?'Good Standing':'At Risk';}
   function buildRow(){
     count++;
     var row=document.createElement('div');row.className='course-row';row.style.gridTemplateColumns='2fr 1fr 1fr auto';
@@ -177,7 +177,7 @@ document.querySelectorAll('.faq-question').forEach(btn => {
     if(res){res.textContent=(Math.round(gpa*100+1e-9)/100).toFixed(2);res.style.color=color;}
     if(lbl){lbl.textContent=gpaLabel(gpa);lbl.style.color=color;}
     if(meter){meter.style.width=Math.min((gpa/4.0)*100,100)+'%';meter.style.background=color;}
-    var thresholds=[{v:3.5,l:"Dean's List (3.5)"},{v:3.0,l:'Good Standing (3.0)'},{v:2.0,l:'Passing (2.0)'}];
+    var thresholds=[{v:3.5,l:"Dean's List (3.5)"},{v:2.0,l:'Good Standing (2.0)'}];
     var proxMsg='';
     for(var i=0;i<thresholds.length;i++){var t=thresholds[i];if(gpa<t.v){var d=(t.v-gpa).toFixed(2);if(parseFloat(d)<=0.3){proxMsg=d+' away from '+t.l;break;}}}
     if(prox)prox.textContent=proxMsg;

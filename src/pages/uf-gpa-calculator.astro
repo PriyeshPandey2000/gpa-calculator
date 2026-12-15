@@ -154,7 +154,7 @@ document.querySelectorAll('.faq-question').forEach(btn => {
   let count=0;
   const container=document.getElementById('courses-container');
   function gpaColor(g){if(g<2)return'var(--color-gpa-red)';if(g<3)return'var(--color-gpa-yellow)';if(g<3.5)return'var(--color-gpa-green)';return'var(--color-gpa-blue)';}
-  function gpaLabel(g){if(g>=3.9)return'Summa Cum Laude';if(g>=3.5)return"Dean's List";if(g>=3.0)return'Good Standing';if(g>=2.0)return'Satisfactory';return'Below 2.0 — At Risk';}
+  function gpaLabel(g){if(g>=3.9)return'Summa Cum Laude';if(g>=3.5)return"Dean's List";if(g>=2.0)return'Good Standing';return'Below 2.0 — At Risk';}
   function buildRow(){
     count++;
     const row=document.createElement('div');row.className='course-row';row.style.gridTemplateColumns='2fr 1fr 1fr auto';
@@ -184,7 +184,7 @@ document.querySelectorAll('.faq-question').forEach(btn => {
     if(res){res.textContent=(Math.round(gpa*100+1e-9)/100).toFixed(2);res.style.color=color;}
     if(lbl){lbl.textContent=gpaLabel(gpa);lbl.style.color=color;}
     if(meter){meter.style.width=Math.min((gpa/4.0)*100,100)+'%';meter.style.background=color;}
-    const thresholds=[{v:3.5,l:"Dean's List (3.5)"},{v:3.0,l:'Good Standing (3.0)'},{v:2.0,l:'Passing (2.0)'}];
+    const thresholds=[{v:3.5,l:"Dean's List (3.5)"},{v:2.0,l:'Good Standing (2.0)'}];
     let proxMsg='';for(const t of thresholds){if(gpa<t.v){const d=(t.v-gpa).toFixed(2);if(parseFloat(d)<=0.3){proxMsg=`${d} away from ${t.l}`;break;}}}
     if(prox)prox.textContent=proxMsg;
   }
