@@ -631,3 +631,5 @@ label {
   .consent-actions { flex: none; }
   .consent-actions .btn { flex: none; min-width: 5.5rem; }
 }
+
+@media print { .consent-banner { display: none !important; } }

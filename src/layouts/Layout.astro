@@ -92,7 +92,8 @@ const schemas = [
     <script is:inline>
       (function () {
         var KEY = 'gpa-consent-v1', GA_ID = 'G-BFXMQ2WGX0';
-        var NEEDS = 'AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH'.split(' ');
+        // EU, EEA, UK and Switzerland, plus the overseas territories and crown dependencies Cloudflare reports under their own codes.
+        var NEEDS = 'AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH AX GP MQ RE YT GF MF BL JE GG IM GI XX T1'.split(' ');
         var loaded = false;
         function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
         function write(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
@@ -116,10 +117,14 @@ const schemas = [
         }
 
         function load() {
-          if (loaded) return;
-          loaded = true;
           window['ga-disable-' + GA_ID] = false;
           gtag('consent', 'update', { analytics_storage: 'granted' });
+          if (loaded) {
+            // Accepting again after a Reject on the same page: just switch both back on.
+            if (window.posthog && window.posthog.opt_in_capturing) window.posthog.opt_in_capturing();
+            return;
+          }
+          loaded = true;
           var el = document.createElement('script');
           el.async = true;
           el.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
@@ -133,11 +138,15 @@ const schemas = [
         function stop() {
           window['ga-disable-' + GA_ID] = true;
           gtag('consent', 'update', { analytics_storage: 'denied' });
-          if (window.posthog && window.posthog.opt_out_capturing) window.posthog.opt_out_capturing();
+          if (window.posthog) {
+            if (window.posthog.opt_out_capturing) window.posthog.opt_out_capturing();
+            // Forget the anonymous id PostHog keeps in this browser.
+            if (window.posthog.reset) window.posthog.reset();
+          }
           // Remove Google Analytics cookies already set on this site.
           document.cookie.split(';').forEach(function (c) {
             var n = c.split('=')[0].trim();
-            if (n.indexOf('_ga') !== 0) return;
+            if (!/^_g(a|id|at)/.test(n)) return;
             var host = location.hostname.split('.').slice(-2).join('.');
             document.cookie = n + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';
             document.cookie = n + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=.' + host;
