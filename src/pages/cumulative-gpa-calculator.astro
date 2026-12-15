@@ -1099,8 +1099,10 @@ const exampleSimpleAverage = exampleTerms.reduce((sum, t) => sum + t.gpa, 0) / e
     // last result on screen, dimmed, instead of flashing a "Check 1 semester" banner
     // for a second; blur runs this again and reports anything still missing.
     const active = document.activeElement;
-    const activeGroup = active instanceof HTMLElement
-      ? active.closest('.course-row')?.id || (active.closest('#panel-previous') ? 'previous' : '')
+    // Only a number box counts as "still filling in this row". Tabbing onto Remove, a
+    // grade select or Add Course means the row was left unfinished and should be flagged.
+    const activeGroup = active instanceof HTMLInputElement && active.type === 'number'
+      ? active === prevGPAInput || active === prevCrInput ? 'previous' : active.closest('.course-row')?.id || ''
       : '';
     // Still filling in: every gap is an empty box, in the box being typed in or elsewhere in its row.
     const retyping = fieldIssues.length > 0 && fieldIssues.every(issue => issue.input === active
