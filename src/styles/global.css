@@ -609,3 +609,25 @@ label {
   min-height: 44px;
 }
 .hs-sem-name:focus { border-bottom-color: var(--color-brand); }
+
+/* Cookie consent bar: fixed to the bottom, never covers the calculators once answered. */
+.consent-banner {
+  position: fixed; left: 0.75rem; right: 0.75rem; bottom: 0.75rem; z-index: 60;
+  max-width: 40rem; margin-inline: auto;
+  display: flex; flex-direction: column; gap: 0.75rem;
+  padding: 1rem; border-radius: 12px;
+  background: var(--color-canvas); color: var(--color-body);
+  border: 1px solid var(--color-hairline-strong);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.18);
+  font-size: 0.875rem; line-height: 1.5;
+}
+.consent-banner[hidden] { display: none; }
+.consent-title { color: var(--color-ink); font-weight: 600; margin-bottom: 0.25rem; }
+.consent-banner a { color: var(--color-brand); text-decoration: underline; }
+.consent-actions { display: flex; gap: 0.5rem; }
+.consent-actions .btn { flex: 1; min-height: 44px; justify-content: center; }
+@media (min-width: 640px) {
+  .consent-banner { flex-direction: row; align-items: center; }
+  .consent-actions { flex: none; }
+  .consent-actions .btn { flex: none; min-width: 5.5rem; }
+}
